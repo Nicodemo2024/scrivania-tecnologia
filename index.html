@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrivania di Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday school tool: friendly, clear, ready for class
+   IDEA a teacher's ring binder with tab dividers, each experiment built on a balsa board
+   PICTURE the live circuit on its balsa board: switch it on and watch it work, or flip to the wiring diagram
+   COLOUR white paper, school-pen blue band, red for the + pole and the accent, balsa tan
+   TYPE Lexend for everything (made for easy reading), 400/500/600/700
+   LAYOUT blue band with binder tabs; experiment list 270px left, experiment right; phone: card strip, then stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1424);--ink:light-dark(#141a2b,#e9edf7);--mut:light-dark(#596178,#a7b0c6);--band:light-dark(#1d3f9e,#1a3378);--blu:light-dark(#1d3f9e,#a9c0ff);--red:#e0322b;--line:light-dark(#dde2ec,#2a3350);--soft:light-dark(#f3f6fb,#161d33);--wood:light-dark(#e8c896,#b48d57);--grain:light-dark(#d6b077,#9b7645);--woodd:light-dark(#c99f62,#8e6b3c);--paper:light-dark(#fff,#141a2d);--grid:light-dark(#d3e1f4,#263254)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em;margin:0}
+.top{background:var(--band);color:#fff;padding:26px max(4vw,16px) 0}
+.top .in{max-width:1240px;margin:0 auto}
+.brand h1{font-size:clamp(30px,4vw,44px);font-weight:700}
+.brand p{margin:6px 0 18px;color:#dbe4ff}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);color:#fff;font:500 15px Lexend,system-ui,sans-serif;cursor:pointer}
+.tab[aria-current]{background:var(--bg);color:var(--ink);font-weight:600}
+.tab:disabled{color:#c4d0f5;cursor:not-allowed}
+.desk{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:16px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sh h2{font-size:20px}
+#cnt{color:var(--mut);font-size:14px}
+.xl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.xl a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none;border:1px solid transparent}
+.xl a:hover{background:var(--soft)}
+.xl a[aria-current]{background:var(--soft);border-color:var(--line)}
+.xl .n{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:14px}
+.xl a[aria-current] .n{background:var(--red);border-color:var(--red);color:#fff}
+.xl .t{font-weight:600;font-size:15px;line-height:1.3}
+.xl .m{font-size:13px;color:var(--mut)}
+.miss{color:var(--red)}
+.catlink{display:flex;align-items:center;min-height:44px;margin-top:10px;padding:0 10px;border-radius:10px;color:var(--blu);font-weight:600}
+.catlink[aria-current]{background:var(--soft)}
+.allbtn{display:grid;gap:8px;margin-top:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Lexend,system-ui,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blu)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.blu{background:var(--band);border-color:var(--band);color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #4d7cff;outline-offset:2px}
+.xh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.xt{flex:1 1 340px}
+.xh h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;text-wrap:balance}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.goal{margin:8px 0 0;font-size:17px;max-width:60ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.board{border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+.bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:500 15px Lexend,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.cir{display:block;width:100%;height:auto}
+.leg{list-style:none;margin:0;padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.leg b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;margin-right:6px}
+.leg .w{color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:32px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin-bottom:12px}
+.mt{width:100%;border-collapse:collapse}
+.mt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.mt .q{white-space:nowrap;font-weight:600;color:var(--blu);width:1%}
+.alt{display:block;font-size:13px;color:var(--mut)}
+.alt.miss{color:var(--red)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.warn{border:2px solid var(--red);border-radius:14px;padding:16px 18px}
+.warn ul,.qs{margin:0;padding-left:20px}
+.warn li,.qs li{margin-bottom:6px}
+.three p{margin:0}
+.ed input,.ed select,.ed textarea{width:100%;font:16px Lexend,system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ed textarea{min-height:76px;resize:vertical}
+.ed .q input{width:6.5em}
+.ed .mt td{vertical-align:middle}
+.x{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:500 15px Lexend,system-ui,sans-serif}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:start;margin-bottom:8px}
+.addr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ed .addr select{flex:1 1 220px;width:auto}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lbl{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.ct{width:100%;border-collapse:collapse;font-size:15px}
+.ct th{text-align:left;font-size:14px;color:var(--mut);font-weight:500;padding:8px;border-bottom:2px solid var(--line)}
+.ct td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ct .g td{background:var(--soft);font-weight:600;color:var(--blu)}
+.ct input{width:22px;height:22px;accent-color:var(--red)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+.buy{padding:14px 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin:0 0 20px}
+.scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:min(92vw,520px)}
+#toast.show{opacity:1}
+#print{display:none}
+.cir .flow{stroke-dasharray:3 14;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-17}}
+.cir .spin{transform-box:fill-box;transform-origin:center;animation:spin .22s linear infinite}
+@keyframes spin{50%{transform:scaleX(-1)}}
+.cir .snd{animation:pulse .45s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.cir *{animation:none!important}}
+@media (max-width:900px){.desk{grid-template-columns:minmax(0,1fr);gap:22px}.side{position:static}.xl{grid-auto-flow:column;grid-auto-columns:minmax(210px,64%);overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.xl li{scroll-snap-align:start}.xl a{border-color:var(--line);height:100%}.allbtn{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.ct thead{display:none}.ct tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.ct td{border:0;padding:3px 0}.ct td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:13px}.ct .chk{min-height:36px}.allbtn{display:none}.r3{grid-template-columns:1fr 1fr}}
+@media print{body>*:not(#print){display:none!important}#print{display:block!important}:root{color-scheme:light}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="brand"><h1>Scrivania di Tecnologia</h1><p>Esperimenti di elettronica pronti per la classe, per ragazzi dagli 11 ai 13 anni</p></div>
+  <nav class="tabs" aria-label="Temi">
+   <button class="tab" aria-current="page">Elettronica</button>
+   <button class="tab" disabled title="In preparazione">Meccanica</button>
+   <button class="tab" disabled title="In preparazione">Energia</button>
+   <button class="tab" disabled title="In preparazione">Materiali e legno</button>
+   <button class="tab" disabled title="In preparazione">Disegno tecnico</button>
+  </nav>
+ </div>
+</header>
+<main class="desk">
+ <aside class="side">
+  <div class="sh"><h2>Esperimenti</h2><span id="cnt"></span></div>
+  <ol class="xl" id="xl"></ol>
+  <a class="catlink" id="catl" href="#materiali">Catalogo materiali e sostituti</a>
+  <div class="allbtn"><button class="btn" data-act="printall">Stampa tutte le schede</button><button class="btn" data-act="dlall">Scarica tutte le schede</button></div>
+ </aside>
+ <section id="view" aria-live="polite"></section>
+</main>
+<div id="print"></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- Catalogo materiali con sostituti ---------- */
+const GROUPS=['Base e supporti','Energia','Fili e collegamenti','Comandi','Utilizzatori','Oggetti vari'];
+const CAT={
+balsa:{g:0,n:'Tavoletta di legno balsa (20×15 cm, spessore 5 mm)',alt:['Cartone rigido o cartone vegetale','Compensato sottile','Pannello di sughero']},
+colla:{g:0,n:'Blocchetti di balsa e colla vinilica',alt:['Colla a caldo (la usa l’insegnante)','Biadesivo spesso']},
+nastro:{g:0,n:'Nastro isolante',alt:['Nastro adesivo di carta']},
+attrezzi:{g:0,n:'Forbici, spelafili e carta vetrata',alt:['Forbici e carta vetrata: i fili li spella l’insegnante']},
+pila45:{g:1,n:'Pila piatta 4,5 V',alt:['Portapile con 3 pile AA da 1,5 V','Alimentatore da laboratorio regolato a 4,5 V']},
+pila3:{g:1,n:'Portapile con 2 pile AA (3 V)',alt:['Pila piatta 4,5 V (il motorino gira più forte)','2 pile AA unite con nastro adesivo']},
+pila15:{g:1,n:'Pila AA da 1,5 V con portapile',alt:['Pila torcia D da 1,5 V (dura di più)','Pila mezza torcia C da 1,5 V']},
+limone:{g:1,n:'Limoni succosi',alt:['Patate','Mele','Bicchieri con aceto']},
+zinco:{g:1,n:'Chiodi zincati (grigi)',alt:['Graffette zincate','Viti zincate']},
+rame:{g:1,n:'Monete da 5 centesimi',alt:['Strisce di rame','Filo di rame spellato e arrotolato']},
+filo:{g:2,n:'Filo elettrico rivestito (0,5 mm²)',alt:['Filo da campanello','Cavetti con coccodrilli','Striscia di stagnola piegata (solo prove brevi)']},
+cocco:{g:2,n:'Cavetti con morsetti a coccodrillo',alt:['Filo spellato fermato con nastro adesivo','Mollette da bucato con una puntina']},
+nudo:{g:2,n:'Filo di rame nudo rigido, 50 cm (1,5 mm)',alt:['Filo di ferro zincato da giardino','Gruccia metallica raddrizzata e carteggiata']},
+smaltato:{g:2,n:'Filo di rame smaltato 0,4 mm, 3 m',alt:['Filo elettrico sottile rivestito','Filo da campanello']},
+puntine:{g:3,n:'Puntine da disegno in ottone',alt:['Fermacampioni in ottone','Viti piccole da legno']},
+graffetta:{g:3,n:'Graffetta metallica (interruttore)',alt:['Striscia di lattina con i bordi coperti','Interruttore a levetta da modellismo']},
+pulsante:{g:3,n:'Pulsante normalmente aperto',alt:['Graffetta piegata a molla sopra una puntina','Due strisce di stagnola su un cartoncino piegato']},
+manico:{g:3,n:'Bastoncino di legno con anello di filo nudo',alt:['Matita con anello di filo','Spiedino senza punta con anello di filo']},
+lamp:{g:4,n:'Lampadina 3,5 V a vite (E10)',alt:['Lampadina 4,8 V (luce più debole)','LED bianco con resistenza da 100 Ω']},
+porta:{g:4,n:'Portalampada E10 con morsetti',alt:['Molletta da bucato con due puntine','Filo avvolto alla base della lampadina']},
+led:{g:4,n:'LED rosso 5 mm',alt:['LED verde o giallo','LED bianco (con resistenza da 100 Ω)']},
+res:{g:4,n:'Resistenza 220 Ω (rosso, rosso, marrone)',alt:['Resistenza 330 Ω','Resistenza 470 Ω (LED meno luminoso)']},
+motor:{g:4,n:'Motorino elettrico 1,5–3 V',alt:['Motorino recuperato da un giocattolo','Motorino 6 V (gira più piano)']},
+elica:{g:4,n:'Elica di plastica per motorino',alt:['Tappo di sughero con 2 alette di cartoncino','Ritaglio di bottiglia di plastica']},
+buzz:{g:4,n:'Cicalino (buzzer) attivo 3–6 V',alt:['LED rosso con resistenza 220 Ω','Lampadina 3,5 V con portalampada']},
+chiodo:{g:5,n:'Chiodo di ferro grande (8–10 cm)',alt:['Bullone di ferro lungo','Vite di ferro grande']},
+clip:{g:5,n:'Graffette o spilli da sollevare',alt:['Puntine metalliche','Viti piccole']},
+campioni:{g:5,n:'Oggetti da provare: moneta, chiave, gomma, matita, tappo, stagnola',alt:['Altri oggetti della classe']}
+};
+const M=(k,q='1')=>({q,k,a:0});
+
+/* ---------- Esperimenti predefiniti ---------- */
+const BASE=[
+{id:'circuito-semplice',title:'Il primo circuito con interruttore',level:'Facile',time:'45 minuti',volt:'4,5 V',
+goal:'Capire che la corrente passa solo quando il circuito è chiuso.',
+mats:[M('balsa'),M('pila45'),M('lamp'),M('porta'),M('puntine','2'),M('graffetta'),M('filo','3 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Fissa la pila piatta sul bordo basso della tavoletta di balsa con un po’ di nastro.','Avvita il portalampada in alto a destra con due puntine e metti la lampadina.','Costruisci l’interruttore: pianta due puntine a 4 cm di distanza in alto a sinistra. Infila la graffetta sotto la prima puntina: deve poter girare e toccare la seconda.','Spella 1 cm alle due estremità di ogni filo (fatti aiutare dall’insegnante).','Filo rosso: dal polo + della pila (la linguetta corta) alla prima puntina dell’interruttore.','Secondo filo: dalla seconda puntina a un morsetto del portalampada.','Filo nero: dall’altro morsetto del portalampada al polo − della pila (la linguetta lunga).','Gira la graffetta finché tocca la seconda puntina: la lampadina si accende!'],
+why:'La pila spinge la corrente nei fili. Quando l’interruttore è chiuso il percorso è un anello completo: la corrente attraversa il filamento della lampadina, che si scalda e fa luce. Se apri l’interruttore l’anello si interrompe e la luce si spegne.',
+safety:['Usa solo pile fino a 4,5 V: mai le prese di corrente.','Non collegare i due poli della pila con un filo senza lampadina: il filo si scalda (cortocircuito).','La lampadina accesa diventa calda: non toccarla.'],
+questions:['Cosa succede se sviti la lampadina dal portalampada?','Perché la graffetta deve essere di metallo?','Disegna lo schema elettrico usando i simboli.']},
+{id:'conduttori-isolanti',title:'Conduttore o isolante?',level:'Facile',time:'40 minuti',volt:'4,5 V',
+goal:'Scoprire quali materiali lasciano passare la corrente e quali no.',
+mats:[M('balsa'),M('pila45'),M('lamp'),M('porta'),M('filo','3 pezzi da 25 cm'),M('cocco','2'),M('campioni','1 scatola'),M('nastro'),M('attrezzi')],
+steps:['Fissa la pila piatta in basso sulla tavoletta e il portalampada con la lampadina in alto a destra.','Spella 1 cm alle estremità dei fili.','Filo rosso: dal polo + della pila (linguetta corta) a un morsetto a coccodrillo. È il puntale A.','Secondo filo: da un morsetto del portalampada a un altro coccodrillo. È il puntale B.','Filo nero: dall’altro morsetto del portalampada al polo − della pila (linguetta lunga).','Fai toccare i due coccodrilli: se la lampadina si accende, il tester funziona.','Ora stringi tra i due coccodrilli un oggetto alla volta e guarda la lampadina.','Scrivi i risultati in una tabella: conduttore o isolante?'],
+why:'I metalli hanno elettroni liberi di muoversi: sono conduttori e chiudono il circuito. Plastica, legno, gomma e vetro non li hanno: sono isolanti e la lampadina resta spenta. Per questo i fili sono di rame ricoperti di plastica.',
+safety:['Prova solo oggetti piccoli e asciutti.','Non provare mai prese di corrente o apparecchi di casa.'],
+questions:['Quali oggetti hanno acceso la lampadina? Di che materiale sono?','La mina della matita conduce? Prova a stringerla tra i coccodrilli.','Perché i fili elettrici sono ricoperti di plastica?']},
+{id:'serie',title:'Due lampadine in serie',level:'Medio',time:'45 minuti',volt:'4,5 V',
+goal:'Vedere cosa succede quando le lampadine sono collegate una dopo l’altra.',
+mats:[M('balsa'),M('pila45'),M('lamp','2'),M('porta','2'),M('puntine','2'),M('graffetta'),M('filo','4 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Fissa la pila in basso e i due portalampada in alto a destra, uno accanto all’altro, a 10 cm di distanza.','Costruisci l’interruttore con due puntine e la graffetta, in alto a sinistra.','Filo rosso: dal polo + della pila alla prima puntina.','Secondo filo: dalla seconda puntina al primo portalampada.','Terzo filo: dall’altro morsetto del primo portalampada al primo morsetto del secondo.','Filo nero: dall’altro morsetto del secondo portalampada al polo − della pila.','Chiudi l’interruttore: le due lampadine si accendono, ma con una luce debole.','Svita una lampadina e osserva l’altra.'],
+why:'In serie la corrente ha un solo percorso e deve attraversare tutte e due le lampadine: trova più resistenza, quindi è più debole e la luce è fioca. Se sviti una lampadina il percorso si interrompe e si spegne anche l’altra.',
+safety:['Usa lampadine uguali, da 3,5 V.','Pila al massimo da 4,5 V.'],
+questions:['Svita una lampadina: cosa succede all’altra? Perché?','Aggiungi una terza lampadina: la luce aumenta o diminuisce?','Le vecchie luci dell’albero di Natale erano in serie: che problema avevano?']},
+{id:'parallelo',title:'Due lampadine in parallelo',level:'Medio',time:'50 minuti',volt:'4,5 V',
+goal:'Confrontare il collegamento in parallelo con quello in serie.',
+mats:[M('balsa'),M('pila45'),M('lamp','2'),M('porta','2'),M('puntine','2'),M('graffetta'),M('filo','6 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Fissa la pila in basso, l’interruttore in alto a sinistra e i due portalampada a destra, uno sopra l’altro.','Filo rosso: dal polo + della pila alla prima puntina dell’interruttore.','Dalla seconda puntina porta un filo al primo portalampada.','Dallo stesso filo, a metà strada, fai partire un secondo filo verso il secondo portalampada: qui la corrente si divide (nodo).','Collega tra loro gli altri due morsetti dei portalampada con un filo.','Filo nero: da questo collegamento al polo − della pila.','Chiudi l’interruttore: le due lampadine brillano forte.','Svita una lampadina: l’altra resta accesa!'],
+why:'In parallelo ogni lampadina ha un suo percorso verso la pila: tutte e due ricevono la tensione piena e brillano forte. Se ne sviti una, l’altra resta accesa. Così sono collegate le lampade di casa. La pila però si scarica più in fretta.',
+safety:['Apri l’interruttore quando hai finito: la pila si scarica in fretta.','Pila al massimo da 4,5 V.'],
+questions:['Confronta la luce con l’esperimento in serie: cosa cambia?','Perché in casa le lampade sono collegate in parallelo?','Disegna lo schema e colora di rosso il percorso della corrente.']},
+{id:'led',title:'Il LED e la sua resistenza',level:'Medio',time:'40 minuti',volt:'4,5 V',
+goal:'Usare un LED nel verso giusto e capire a cosa serve la resistenza.',
+mats:[M('balsa'),M('pila45'),M('led'),M('res'),M('puntine','2'),M('graffetta'),M('filo','3 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Guarda il LED: la gamba lunga è il polo + (anodo). La gamba corta, dal lato piatto del bordo, è il polo − (catodo).','Fissa la pila in basso e costruisci l’interruttore con due puntine e una graffetta.','Filo rosso: dal polo + della pila alla prima puntina.','Secondo filo: dalla seconda puntina a una gamba della resistenza (la resistenza non ha un verso).','Attorciglia l’altra gamba della resistenza alla gamba lunga del LED e ferma con nastro isolante.','Filo nero: dalla gamba corta del LED al polo − della pila.','Chiudi l’interruttore: il LED si accende.','Gira il LED al contrario: resta spento. Il LED fa passare la corrente in un solo verso.'],
+why:'Il LED è un diodo che emette luce: lascia passare la corrente in un solo verso. Gli basta pochissima corrente, quindi la resistenza la limita, come un rubinetto un po’ chiuso, e il LED non si brucia. Consuma molto meno di una lampadina e quasi non scalda.',
+safety:['Mai collegare il LED alla pila senza resistenza: si brucia in un attimo.','Le gambe del LED sono sottili: piegale con delicatezza.'],
+questions:['Cosa succede con una resistenza da 470 Ω invece di 220 Ω?','Che differenza c’è tra un LED e una lampadina? Quale scalda di più?','Leggi i colori della resistenza: che valore indicano?']},
+{id:'ventilatore',title:'Il ventilatore da tavolo',level:'Facile',time:'50 minuti',volt:'3 V',
+goal:'Trasformare l’energia elettrica in movimento con un motorino.',
+mats:[M('balsa'),M('pila3'),M('motor'),M('elica'),M('colla','1 blocchetto 4×4 cm'),M('puntine','2'),M('graffetta'),M('filo','3 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Incolla un blocchetto di balsa in alto a destra: sarà il supporto del motorino.','Fissa il motorino sul blocchetto con l’albero rivolto verso l’alto (colla a caldo con l’insegnante, oppure fascette di nastro).','Infila l’elica sull’albero del motorino, ben dritta.','Fissa il portapile in basso e costruisci l’interruttore con due puntine e la graffetta.','Filo rosso: dal + del portapile alla prima puntina.','Secondo filo: dalla seconda puntina a un contatto del motorino.','Filo nero: dall’altro contatto del motorino al − del portapile.','Chiudi l’interruttore: l’elica gira e fa vento. Poi scambia i due fili sul motorino: l’elica gira al contrario!'],
+why:'Dentro il motorino ci sono una calamita e una bobina di filo. Quando passa la corrente la bobina diventa anch’essa una calamita e viene spinta a girare. Se inverti i poli della pila, la spinta cambia verso e il motorino gira al contrario.',
+safety:['Tieni dita e capelli lontani dall’elica che gira.','Fissa bene il motorino prima di accenderlo.'],
+questions:['Da che parte soffia il vento? Cambia se inverti i fili?','Con la pila da 4,5 V il motorino gira più forte o più piano?','Quali apparecchi di casa contengono un motorino?']},
+{id:'filo-che-scotta',title:'Il gioco del filo che scotta',level:'Medio',time:'60 minuti',volt:'4,5 V',
+goal:'Costruire un gioco di abilità in cui il percorso e l’anello fanno da interruttore.',
+mats:[M('balsa'),M('pila45'),M('buzz'),M('nudo'),M('manico'),M('colla','2 blocchetti 3×3 cm'),M('filo','3 pezzi da 30 cm'),M('nastro'),M('attrezzi')],
+steps:['Incolla due blocchetti di balsa alle estremità della tavoletta: saranno i pali.','Piega il filo di rame nudo a onde morbide, senza angoli stretti.','Con un altro pezzo di filo nudo fai un anello di 2 cm e infilaci dentro il percorso prima di fissarlo.','Pianta le estremità del percorso nei pali e fissale con la colla.','Avvolgi il gambo dell’anello sul bastoncino con nastro isolante e collegalo a un filo lungo 30 cm.','Collega: + della pila al filo rosso del cicalino, filo nero del cicalino all’inizio del percorso, filo del manico al − della pila.','Copri con nastro isolante i primi 3 cm del percorso a ogni capo: sono le zone sicure di partenza e arrivo.','Gioca: porta l’anello da un capo all’altro senza toccare il percorso!'],
+why:'Il percorso e l’anello sono le due parti di un interruttore. Quando si toccano il circuito si chiude e il cicalino suona. Il cicalino trasforma l’energia elettrica in suono: una piccola lamina dentro vibra velocissima.',
+safety:['Le punte del filo nudo pungono: piegale a ricciolo o coprile con nastro.','La gruccia la raddrizza l’insegnante, con le pinze.'],
+questions:['Perché quando tocchi il percorso il cicalino suona?','Come potresti aggiungere una lucina che si accende insieme al cicalino?','Chi ha la mano più ferma della classe? Misurate i tempi.']},
+{id:'elettromagnete',title:'L’elettromagnete',level:'Medio',time:'45 minuti',volt:'1,5 V',
+goal:'Creare una calamita che si accende e si spegne con la corrente.',
+mats:[M('balsa'),M('pila15'),M('pulsante'),M('chiodo'),M('smaltato'),M('clip','10'),M('filo','2 pezzi da 20 cm'),M('nastro'),M('attrezzi')],
+steps:['Lascia libero un pezzo di 20 cm di filo smaltato e avvolgilo attorno al chiodo, sempre nello stesso verso, spira accanto a spira: almeno 50 giri.','Lascia libero anche l’ultimo pezzo, 20 cm, e ferma le spire con nastro isolante.','Con la carta vetrata togli lo smalto da 2 cm alle due estremità: il rame deve diventare lucido.','Fissa il chiodo sulla tavoletta con due strisce di nastro, con la punta che sporge oltre il bordo.','Fissa il portapile in basso e il pulsante in alto a sinistra.','Filo rosso: dal + della pila al pulsante. Un secondo filo va dall’altro contatto del pulsante a un capo dell’avvolgimento.','Collega l’altro capo dell’avvolgimento al − della pila.','Premi il pulsante e avvicina la punta del chiodo alle graffette: le solleva! Lascia il pulsante: cadono.'],
+why:'La corrente che passa in un filo crea attorno a sé un campo magnetico. Avvolgendo tante spire attorno al ferro il campo si concentra e il chiodo diventa una calamita. Quando togli la corrente smette di esserlo: è come i magneti delle gru che sollevano i rottami.',
+safety:['Tieni premuto il pulsante solo pochi secondi: filo e pila si scaldano.','Usa una sola pila da 1,5 V, mai quella da 4,5 V.','Tieni l’elettromagnete lontano da telefoni e tessere magnetiche.'],
+questions:['Quante graffette solleva con 20 giri? E con 60?','Funziona con un chiodo di alluminio o con una matita? Perché?','Dove si usano gli elettromagneti? Pensa a campanelli, gru, serrature.']},
+{id:'pila-limone',title:'La pila al limone',level:'Facile',time:'40 minuti',volt:'circa 2,7 V',
+goal:'Costruire un piccolo generatore con la frutta e accendere un LED.',
+mats:[M('balsa','1 (come vassoio)'),M('limone','3'),M('zinco','3'),M('rame','3'),M('cocco','4'),M('led')],
+steps:['Fai rotolare i limoni sul banco premendo forte: il succo si libera.','In ogni limone infila un chiodo zincato.','A 3 cm dal chiodo l’insegnante fa un taglietto nella buccia: infilaci una moneta di rame. Chiodo e moneta non devono toccarsi.','Con i coccodrilli collega la moneta del primo limone al chiodo del secondo, e la moneta del secondo al chiodo del terzo.','Collega la moneta dell’ultimo limone alla gamba lunga del LED.','Collega la gamba corta del LED al chiodo del primo limone.','Spegni la luce della classe e guarda il LED: si accende debolmente!'],
+why:'Zinco e rame sono due metalli diversi. Immersi nel succo acido si scambiano elettroni e nasce una piccola tensione, circa 0,9 V per limone. Tre limoni in serie danno circa 2,7 V: bastano per un LED rosso, che chiede pochissima corrente. Una lampadina invece ne chiede troppa.',
+safety:['Il taglietto nella buccia lo fa l’insegnante.','Alla fine butta i limoni: non vanno mangiati.','Lava le mani dopo l’esperimento.'],
+questions:['Quanti limoni servono per accendere il LED? Prova con due.','Funziona anche con le patate?','Perché una lampadina non si accende con i limoni?']}
+];
+BASE.forEach(b=>b.lay=b.id);
+
+/* ---------- Disposizione dei pezzi sulla tavoletta ---------- */
+const BAT=(k,txt,x=300,y=290)=>({id:'bat',t:'bat',k,x,y,txt});
+const LAY={
+'circuito-semplice':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:170,y:110},{id:'l1',t:'bulb',k:'lamp',x:430,y:110}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'k',f:'l1.b',to:'bat.b',via:'v'}]},
+'conduttori-isolanti':{act:'Metti una moneta tra i coccodrilli',parts:[BAT('pila45','4,5 V'),{id:'g',t:'gap',k:'cocco',x:170,y:110},{id:'l1',t:'bulb',k:'lamp',x:430,y:110}],
+ wires:[{c:'r',f:'bat.a',to:'g.a',via:'h'},{c:'r',f:'g.b',to:'l1.a'},{c:'k',f:'l1.b',to:'bat.b',via:'v'}]},
+'serie':{act:'Chiudi l’interruttore',glow:.45,parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:150,y:100},{id:'l1',t:'bulb',k:'lamp',x:330,y:100},{id:'l2',t:'bulb',k:'lamp',x:470,y:100}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'b',f:'l1.b',to:'l2.a'},{c:'k',f:'l2.b',to:'bat.b',via:'v'}]},
+'parallelo':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:170,y:90},{id:'l1',t:'bulb',k:'lamp',x:420,y:90},{id:'l2',t:'bulb',k:'lamp',x:420,y:190}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'r',f:[330,90],to:'l2.a',via:'v'},{c:'k',f:'l1.b',to:'bat.b',via:[[510,90],[510,290]]},{c:'k',f:'l2.b',to:[510,190]}],dots:[[330,90],[510,190]]},
+'led':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:160,y:110},{id:'r',t:'res',k:'res',x:320,y:110},{id:'d',t:'led',k:'led',x:470,y:110}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'r.a'},{c:'r',f:'r.b',to:'d.a'},{c:'k',f:'d.b',to:'bat.b',via:'v'}]},
+'ventilatore':{act:'Chiudi l’interruttore',parts:[BAT('pila3','3 V'),{id:'sw',t:'sw',k:'graffetta',x:170,y:140},{id:'m',t:'motor',k:'motor',x:430,y:140}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'m.a'},{c:'k',f:'m.b',to:'bat.b',via:'v'}]},
+'filo-che-scotta':{act:'Tocca il percorso con l’anello',parts:[{id:'tr',t:'track',k:'nudo',x1:110,x2:500,x:300,y:100},{id:'ri',t:'ring',k:'manico',x:440,y:250},{id:'bz',t:'buzz',k:'buzz',x:110,y:215,r:90},BAT('pila45','4,5 V',330,290)],
+ wires:[{c:'r',f:'bat.a',to:'bz.b',via:'h'},{c:'b',f:'bz.a',to:'tr.a'},{c:'k',f:'ri.a',to:'bat.b',via:'v'}]},
+'elettromagnete':{act:'Premi il pulsante',parts:[BAT('pila15','1,5 V'),{id:'sw',t:'btn',k:'pulsante',x:170,y:110},{id:'co',t:'coil',k:'smaltato',x:400,y:130},{id:'ch',t:'none',k:'chiodo',x:340,y:130,m:[0,-34]},{id:'cl',t:'none',k:'clip',x:505,y:200,m:[24,-36]}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'co.a',via:[[300,110],[300,160]]},{c:'k',f:'co.b',to:'bat.b',via:'v'}]},
+'pila-limone':{act:'Collega l’ultimo filo',glow:.6,parts:[{id:'l1',t:'lemon',k:'limone',x:140,y:230},{id:'l2',t:'lemon',k:'limone',x:300,y:230},{id:'l3',t:'lemon',k:'limone',x:460,y:230},{id:'d',t:'led',k:'led',x:300,y:80,flip:1,m:[-40,-28]},{id:'zn',t:'none',k:'zinco',x:96,y:208},{id:'cu',t:'none',k:'rame',x:188,y:252}],
+ wires:[{c:'r',f:'l3.b',to:'d.a',via:'v'},{c:'k',f:'d.b',to:'l1.a',via:'h'},{c:'b',f:'l1.b',to:'l2.a',via:[[160,205],[280,205]]},{c:'b',f:'l2.b',to:'l3.a',via:[[320,205],[440,205]]}]}
+};
+
+/* ---------- Disegno dei componenti ---------- */
+const WC={r:'#d7261e',k:'#23262e',b:'#2f6fd6'},CU='#c8743a',BR='#c9a227',ME='#b9c0ca',TX='#3a2a12';
+const LEN={bat:55,bulb:40,sw:45,btn:45,led:30,res:40,motor:40,buzz:35,gap:45};
+const TL={coil:[[-40,30],[34,30]],lemon:[[-20,0],[20,0]]};
+const MK={bat:[0,-48],bulb:[-44,-48],sw:[-30,-36],btn:[-30,-36],led:[-26,-42],res:[0,-30],motor:[-66,-30],buzz:[-36,0],gap:[0,-34],coil:[20,-34],lemon:[-60,32],track:[0,-56],ring:[30,-35],none:[0,0]};
+const lead=(L,f,c=ME,w=3)=>`<path d="M${-L} 0H${-f}M${f} 0H${L}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const fy=(p,x)=>p.y+22*Math.sin((x-p.x1)/(p.x2-p.x1)*3*Math.PI);
+const trD=(p,a,b)=>{let d='';for(let x=a;x<=b+.1;x+=5)d+=(x===a?'M':'L')+x+' '+fy(p,x).toFixed(1);return d};
+const clipS=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4" y="-9" width="8" height="18" rx="4" fill="none" stroke="#7d8691" stroke-width="2"/><rect x="-1.5" y="-5" width="3" height="11" rx="1.5" fill="none" stroke="#7d8691" stroke-width="1.5"/></g>`;
+const PIC={
+bat:(p)=>`${lead(55,42,BR,6)}<rect x="-39" y="-25" width="84" height="56" rx="6" fill="#0003"/><rect x="-42" y="-30" width="84" height="56" rx="6" fill="#1f4fb8"/><path d="M-36 -30h72a6 6 0 0 1 6 6v6h-84v-6a6 6 0 0 1 6-6z" fill="#4a78de"/><text y="9" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${esc(p.txt)}</text><text x="-34" y="21" fill="#fff" font-size="15" font-weight="700">+</text><text x="26" y="21" fill="#fff" font-size="15" font-weight="700">−</text>`,
+bulb:(p,on,g,P)=>`${on?`<circle cy="-38" r="${48*g}" fill="url(#${P}y)"/>`:''}${lead(40,28)}<rect x="-27" y="-5" width="60" height="18" rx="4" fill="#0002"/><rect x="-30" y="-8" width="60" height="18" rx="4" fill="#3b3f47"/><circle cx="-22" cy="1" r="4" fill="${BR}"/><circle cx="22" cy="1" r="4" fill="${BR}"/><rect x="-10" y="-22" width="20" height="15" rx="2" fill="#c3c9d2"/><path d="M-10 -18h20M-10 -13h20" stroke="#8d96a3" stroke-width="1.5"/><circle cy="-38" r="17" fill="${on?'#fff3a6':'#eef4fb'}" fill-opacity="${on?1:.8}" stroke="#8ea0b4" stroke-width="1.5"/><path d="M-6 -24V-34l3-5l3 5l3-5l3 5V-24" fill="none" stroke="${on?'#ff9d00':'#6d7480'}" stroke-width="1.6"/><ellipse cx="-7" cy="-45" rx="4" ry="6" fill="#fff" opacity=".7"/>`,
+sw:(p,on)=>`${lead(45,22)}<g transform="rotate(${on?0:-28} -22 0)"><rect x="-28" y="-6" width="56" height="12" rx="6" fill="none" stroke="#8d96a3" stroke-width="3"/><rect x="-20" y="-2.5" width="40" height="5" rx="2.5" fill="none" stroke="#8d96a3" stroke-width="2"/></g><circle cx="-22" r="8" fill="${BR}"/><circle cx="22" r="8" fill="${BR}"/><circle cx="-24" cy="-2" r="3" fill="#f1d77a"/><circle cx="20" cy="-2" r="3" fill="#f1d77a"/>`,
+btn:(p,on)=>`${lead(45,18)}<rect x="-15" y="-9" width="36" height="22" rx="4" fill="#0002"/><rect x="-18" y="-12" width="36" height="22" rx="4" fill="#33363d"/><rect x="-10" y="${on?-17:-23}" width="20" height="${on?7:13}" rx="3" fill="#e0322b"/>`,
+led:(p,on,g,P)=>`${on?`<circle cy="-24" r="${40*g}" fill="url(#${P}r)"/>`:''}<path d="M-4 -12V-6l-5 4V0H-30" fill="none" stroke="${ME}" stroke-width="3" stroke-linejoin="round"/><path d="M4 -12V0H30" fill="none" stroke="${ME}" stroke-width="3" stroke-linejoin="round"/><rect x="-11" y="-16" width="22" height="5" rx="1" fill="${on?'#ff4a3a':'#c42a20'}"/><path d="M-9 -14V-30a9 9 0 0 1 18 0V-14z" fill="${on?'#ff6a55':'#d8382c'}" opacity=".92"/><ellipse cx="-4" cy="-29" rx="2.5" ry="5" fill="#fff" opacity=".6"/><text ${p.flip?'transform="scale(-1 1)" x="24"':'x="-26"'} y="-8" font-size="15" font-weight="700" fill="${TX}" text-anchor="middle">+</text>`,
+res:()=>`${lead(40,20)}<rect x="-20" y="-8" width="40" height="16" rx="8" fill="#ecd7ae" stroke="#b99c6a"/><rect x="-13" y="-7.5" width="4" height="15" fill="#d7261e"/><rect x="-6" y="-7.5" width="4" height="15" fill="#d7261e"/><rect x="1" y="-7.5" width="4" height="15" fill="#7a4a21"/><rect x="11" y="-7.5" width="4" height="15" fill="${BR}"/>`,
+motor:(p,on)=>`${lead(40,22)}<rect x="-30" y="4" width="60" height="16" rx="3" fill="var(--woodd)"/><rect x="-22" y="-28" width="44" height="34" rx="6" fill="#aeb6c1"/><rect x="-22" y="-28" width="12" height="34" rx="6" fill="#d6dce4"/><rect x="-3" y="-31" width="6" height="4" fill="#7d8691"/><rect x="-1.5" y="-46" width="3" height="16" fill="#7d8691"/><circle cx="-22" r="3.5" fill="${BR}"/><circle cx="22" r="3.5" fill="${BR}"/><g transform="translate(0 -48)"><g class="${on?'spin':''}"><ellipse cx="-22" rx="22" ry="5" fill="#e0322b"/><ellipse cx="22" rx="22" ry="5" fill="#b8231d"/></g></g><circle cy="-48" r="4" fill="#33363d"/>`,
+buzz:(p,on)=>`${lead(35,20)}<circle cx="2" cy="3" r="22" fill="#0003"/><circle r="22" fill="#25282f"/><circle r="15" fill="none" stroke="#3d424c" stroke-width="2"/><circle r="4" fill="#0c0d10"/>${on?'<g class="snd" fill="none" stroke="#e0322b" stroke-width="3" stroke-linecap="round"><path d="M-12 -30q12 -9 24 0"/><path d="M-19 -40q19 -14 38 0"/></g>':''}`,
+gap:(p,on)=>`${lead(45,30)}<rect x="-40" y="-7" width="18" height="14" rx="4" fill="#d7261e"/><path d="M-22 -5L-8 -2V2L-22 5z" fill="#9aa3ad"/><rect x="22" y="-7" width="18" height="14" rx="4" fill="#23262e"/><path d="M22 -5L8 -2V2L22 5z" fill="#9aa3ad"/>${on?`<circle r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/><circle r="6" fill="none" stroke="#e7a777" stroke-width="1.2"/>`:`<text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="${TX}">?</text>`}`,
+coil:(p,on)=>{let w='';for(let i=0;i<13;i++)w+=`<ellipse cx="${(-40+i*6.2).toFixed(1)}" rx="3.2" ry="9" fill="none" stroke="${CU}" stroke-width="2.6"/>`;
+ return `<path d="M-40 30V8M34 30V8" stroke="${CU}" stroke-width="2.5"/><rect x="-53" y="-1" width="100" height="8" fill="#0002"/><rect x="-56" y="-4" width="100" height="8" fill="#9aa3ad"/><rect x="-56" y="-4" width="100" height="3" fill="#c7cdd5"/><path d="M44 -4L60 0L44 4z" fill="#9aa3ad"/><rect x="-62" y="-11" width="6" height="22" rx="1" fill="#7d8691"/>${w}${on?clipS(62,10,-8)+clipS(64,26,6)+clipS(61,42,-4):clipS(90,66,70)+clipS(112,70,20)+clipS(130,62,-40)}`},
+lemon:()=>`<ellipse cx="3" cy="47" rx="46" ry="32" fill="#0002"/><path d="M-46 44q-8 0 -11 -3M46 44q8 0 11 -3" stroke="#e0b20f" stroke-width="6" stroke-linecap="round"/><ellipse cy="44" rx="46" ry="32" fill="#f3cb1d"/><ellipse cx="-14" cy="30" rx="14" ry="7" fill="#fbe56f"/><rect x="-22" y="-2" width="4" height="36" fill="#9aa3ad"/><rect x="-26" y="-4" width="12" height="4" rx="1" fill="#7d8691"/><circle cx="20" cy="13" r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/><text x="-36" y="56" font-size="16" font-weight="700" fill="${TX}">−</text><text x="27" y="56" font-size="16" font-weight="700" fill="${TX}">+</text>`,
+none:()=>'',
+track:(p)=>{const post=x=>`<rect x="${x-12}" y="${p.y-10}" width="24" height="52" rx="3" fill="var(--woodd)" stroke="#8e6b3c"/>`;
+ return `<path d="M${p.x1} ${p.y}V${p.y+40}" stroke="${CU}" stroke-width="4"/>${post(p.x1)}${post(p.x2)}<path d="${trD(p,p.x1,p.x2)}" stroke="${CU}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="${trD(p,p.x1,p.x1+30)}" stroke="#23262e" stroke-width="9" fill="none"/><path d="${trD(p,p.x2-30,p.x2)}" stroke="#23262e" stroke-width="9" fill="none"/>`},
+ring:(p,on,parts)=>{const T=parts.find(q=>q.t==='track'),w=fy(T,p.x),cy=w-(on?11:0);
+ return `<path d="M${p.x} ${cy+13}V${p.y-56}" stroke="${ME}" stroke-width="3"/><rect x="${p.x-8}" y="${p.y-60}" width="16" height="60" rx="5" fill="#7a5230"/><rect x="${p.x-8}" y="${p.y-60}" width="5" height="60" rx="2" fill="#9a6c43"/><circle cx="${p.x}" cy="${cy}" r="13" fill="none" stroke="${ME}" stroke-width="3.5"/>${on?`<path transform="translate(${p.x+18} ${w-4})" d="M0 -9l3 6 7 1-5 4 2 7-7-4-7 4 2-7-5-4 7-1z" fill="#ffd400" stroke="#e0322b"/>`:''}`}
+};
+const SCH={
+bat:()=>`<path d="M-55 0H-7M7 0H55"/><path d="M-7 -16V16" stroke-width="3"/><path d="M7 -8V8" stroke-width="6"/><text x="-22" y="-12" font-size="16" fill="var(--ink)" stroke="none">+</text>`,
+lemon:()=>`<path d="M-20 0H-4M4 0H20"/><path d="M-4 -6V6" stroke-width="6"/><path d="M4 -12V12" stroke-width="3"/><text x="8" y="-14" font-size="14" fill="var(--ink)" stroke="none">+</text>`,
+bulb:()=>`<path d="M-40 0H-14M14 0H40"/><circle r="14"/><path d="M-10 -10L10 10M10 -10L-10 10"/>`,
+sw:(p,on)=>`<path d="M-45 0H-16M16 0H45"/><circle cx="-16" r="3" fill="var(--ink)"/><circle cx="16" r="3" fill="var(--ink)"/><path d="M-16 0L${on?'16 0':'13 -15'}"/>`,
+btn:(p,on)=>`<path d="M-45 0H-16M16 0H45"/><circle cx="-16" r="3" fill="var(--ink)"/><circle cx="16" r="3" fill="var(--ink)"/><path d="M-19 ${on?-3:-11}H19M0 ${on?-3:-11}V${on?-14:-22}"/>`,
+led:()=>`<path d="M-30 0H-9M9 0H30"/><path d="M-9 -10V10L9 0z"/><path d="M9 -10V10"/><path d="M0 -13l7 -7M3 -20h4v4M7 -9l7 -7M10 -16h4v4" stroke-width="1.8"/>`,
+res:()=>`<path d="M-40 0H-18M18 0H40"/><rect x="-18" y="-7" width="36" height="14"/>`,
+motor:()=>`<path d="M-40 0H-16M16 0H40"/><circle r="16"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" stroke="none">M</text>`,
+buzz:()=>`<path d="M-35 0H-12M12 0H35"/><path d="M-12 8V-2a12 12 0 0 1 24 0V8z"/>`,
+gap:(p,on)=>`<path d="M-45 0H-12M12 0H45"/><circle cx="-12" r="4"/><circle cx="12" r="4"/>${on?'<rect x="-7" y="-5" width="14" height="10" fill="var(--ink)"/>':''}`,
+coil:()=>{let d='M-40 30V0';for(let i=0;i<6;i++)d+='a6 6 0 0 1 12 0';return `<path d="${d}M32 0H34V30"/><path d="M-44 -12H38M-44 -16H38" stroke-width="2"/>`},
+none:()=>'',
+track:(p)=>`<path d="${trD(p,p.x1,p.x2)}"/><path d="M${p.x1} ${p.y}V${p.y+40}"/><circle cx="${p.x2}" cy="${p.y}" r="3" fill="var(--ink)"/>`,
+ring:(p,on,parts)=>{const T=parts.find(q=>q.t==='track'),cy=fy(T,p.x)-(on?11:0);return `<path d="M${p.x} ${cy+13}V${p.y}"/><circle cx="${p.x}" cy="${cy}" r="13"/>`}
+};
+const ABS={track:1,ring:1};
+
+function nums(L){const o={};let n=0;for(const p of L.parts)if(p.k&&!(p.k in o))o[p.k]=++n;return o}
+function name(r){if(r.t!=null)return r.t;const c=CAT[r.k];if(!c)return '';return r.a?(c.alt[r.a-1]||c.n):c.n}
+function lbl(ex,k){const r=ex.mats.find(m=>m.k===k);return r?name(r):CAT[k].n}
+
+function draw(ex,mode,on,P){
+ const L=LAY[ex.lay],pic=mode==='pic',g=L.glow||1,parts=L.parts;
+ const tp=(p,t)=>{if(p.t==='track')return [p.x1,p.y+40];if(p.t==='ring')return [p.x,p.y];const tl=TL[p.t]||[[-LEN[p.t],0],[LEN[p.t],0]];let [x,y]=tl[t==='a'?0:1];if(p.flip)x=-x;if(p.r===90)[x,y]=[-y,x];return [p.x+x,p.y+y]};
+ const pt=r=>{if(Array.isArray(r))return r;const [i,t]=r.split('.');return tp(parts.find(q=>q.id===i),t)};
+ let w='',fl='';
+ for(const x of L.wires){
+  const A=pt(x.f),B=pt(x.to);
+  const ps=x.via==='h'?[A,[B[0],A[1]],B]:x.via==='v'?[A,[A[0],B[1]],B]:[A,...(x.via||[]),B];
+  const d=ps.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join('');
+  if(pic){w+=`<path d="${d}" stroke="${WC[x.c]}" stroke-width="6"/><path d="${d}" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" transform="translate(-1 -1.5)"/>`;
+   for(const [e,Q] of [[x.f,A],[x.to,B]])if(typeof e==='string')w+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="3.4" fill="${CU}"/>`;}
+  else w+=`<path d="${d}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  if(on)fl+=`<path class="flow" d="${d}" stroke="${pic?'#ffe45c':'#e0322b'}" stroke-width="${pic?2.6:2.2}"/>`;
+ }
+ const dots=(L.dots||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${pic?5.5:4}" fill="${pic?'#23262e':'var(--ink)'}"/>`).join('');
+ let ph='';
+ for(const p of parts){
+  if(ABS[p.t]){ph+=pic?PIC[p.t](p,on,parts):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">${SCH[p.t](p,on,parts)}</g>`;continue}
+  const body=pic?PIC[p.t](p,on,g,P):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${SCH[p.t](p,on)}</g>`;
+  ph+=`<g transform="translate(${p.x} ${p.y})${p.r?` rotate(${p.r})`:''}${p.flip?' scale(-1 1)':''}">${body}</g>`;
+ }
+ const N=nums(L),done=new Set();let mk='';
+ for(const p of parts){if(!p.k||done.has(p.k))continue;done.add(p.k);if(!pic&&p.t==='none')continue;
+  const m=p.m||MK[p.t],x=p.x+m[0],y=p.y+m[1];
+  mk+=`<circle cx="${x}" cy="${y}" r="13" fill="${pic?'#e0322b':'var(--ink)'}" stroke="${pic?'#fff':'var(--paper)'}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${pic?'#fff':'var(--paper)'}">${N[p.k]}</text>`}
+ const defs=`<defs><pattern id="${P}w" width="600" height="46" patternUnits="userSpaceOnUse"><rect width="600" height="46" fill="var(--wood)"/><path d="M0 12C120 6 240 18 380 11S560 8 600 13M0 33C160 38 300 27 440 34S560 36 600 31" fill="none" stroke="var(--grain)" stroke-width="1.6"/></pattern><pattern id="${P}g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern><radialGradient id="${P}y"><stop offset="0" stop-color="#ffe76a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd000" stop-opacity="0"/></radialGradient><radialGradient id="${P}r"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient></defs>`;
+ const board=pic?`<rect x="24" y="26" width="560" height="320" rx="12" fill="#0002"/><rect x="20" y="20" width="560" height="320" rx="12" fill="url(#${P}w)" stroke="var(--woodd)" stroke-width="2"/>`:`<rect width="600" height="360" fill="var(--paper)"/><rect width="600" height="360" fill="url(#${P}g)"/>`;
+ return `<svg class="cir${on?' on':''}" viewBox="0 0 600 360" role="img" aria-label="${esc(ex.title)}: ${pic?'disegno del montaggio':'schema elettrico'}" font-family="Lexend,system-ui,sans-serif">${defs}${board}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${w}${fl}</g>${dots}${ph}${mk}</svg>`;
+}
+function legend(ex){const N=nums(LAY[ex.lay]);return Object.keys(N).map(k=>({n:N[k],t:lbl(ex,k)}))}
+function legHtml(ex){const b=ex.mats.find(m=>m.k==='balsa');return legend(ex).map(o=>`<li><b>${o.n}</b>${esc(o.t)}</li>`).join('')+(b?`<li class="w">Base: ${esc(name(b))}</li>`:'')+'<li class="w">Fili: rosso verso il +, nero verso il −</li>'}
+
+/* ---------- Scheda stampabile ---------- */
+const VARS=':root{--ink:#141a2b;--paper:#fff;--wood:#e8c896;--grain:#d6b077;--woodd:#c99f62;--grid:#d3e1f4}';
+const SHEET=`.sheet{font:10.5pt/1.4 Lexend,system-ui,sans-serif;color:#111;break-after:page}
+.sheet:last-child{break-after:auto}
+.sh-id{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:9pt;border-bottom:1.5px solid #111;padding-bottom:4px}
+.sheet h1{font-size:20pt;margin:8px 0 2px;line-height:1.1}
+.sheet h2{font-size:12pt;margin:10px 0 4px;color:#1d3f9e}
+.sheet p{margin:2px 0}
+.sh-figs{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin:8px 0 4px;align-items:start}
+.sh-figs figure{margin:0;border:1px solid #bbb;border-radius:6px;overflow:hidden}
+.sh-figs svg{display:block;width:100%;height:auto}
+.sh-figs figcaption{font-size:8.5pt;padding:2px 6px;color:#444}
+.sh-leg{font-size:9pt;display:flex;flex-wrap:wrap;gap:2px 12px;list-style:none;padding:0;margin:0}
+.sh-leg b{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;background:#e0322b;color:#fff;font-size:8pt;margin-right:3px}
+.sh-two{display:grid;grid-template-columns:2fr 3fr;gap:16px}
+.sh-chk{list-style:none;padding:0;margin:0}
+.sh-chk li{padding-left:18px;position:relative;margin:2px 0}
+.sh-chk li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border:1.2px solid #111;border-radius:2px}
+.sheet ol{margin:0;padding-left:18px}
+.sheet li{margin:2px 0;break-inside:avoid}
+.sh-warn{border:1.5px solid #e0322b;border-radius:6px;padding:0 10px 6px}
+.sh-warn ul{margin:0;padding-left:16px}
+.sh-q .ln{display:block;border-bottom:1px solid #999;height:20px}
+.sheet .flow{display:none}
+@page{size:A4;margin:12mm}`;
+let pc=0;
+function sheet(ex){const i=pc++;const b=ex.mats.find(m=>m.k==='balsa');
+ return `<article class="sheet"><div class="sh-id"><span>Scheda di laboratorio: elettronica</span><span>Nome ____________________ Classe ______ Data __________</span></div>
+<h1>${esc(ex.title)}</h1><p><b>Obiettivo:</b> ${esc(ex.goal)}</p><p>Livello: ${esc(ex.level)} | Tempo: ${esc(ex.time)} | Tensione: ${esc(ex.volt)}</p>
+<div class="sh-figs"><figure>${draw(ex,'pic',true,'p'+i)}<figcaption>Il circuito montato</figcaption></figure><figure>${draw(ex,'sch',true,'s'+i)}<figcaption>Schema elettrico</figcaption></figure></div>
+<ul class="sh-leg">${legend(ex).map(o=>`<li><b>${o.n}</b>${esc(o.t)}</li>`).join('')}${b?`<li>Base: ${esc(name(b))}</li>`:''}</ul>
+<div class="sh-two"><section><h2>Materiali</h2><ul class="sh-chk">${ex.mats.map(r=>`<li><b>${esc(r.q)}</b> ${esc(name(r))}</li>`).join('')}</ul></section><section><h2>Come si monta</h2><ol>${ex.steps.filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section></div>
+<div class="sh-two"><section><h2>Come funziona</h2><p>${esc(ex.why)}</p></section><section class="sh-warn"><h2>Attenzione</h2><ul>${ex.safety.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section></div>
+<section class="sh-q"><h2>Rispondi</h2><ol>${ex.questions.map(q=>`<li>${esc(q)}<span class="ln"></span><span class="ln"></span></li>`).join('')}</ol></section></article>`}
+function docHtml(list,title){return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet"><style>${VARS}${SHEET}
+body{background:#e9edf3;margin:0;padding:24px 12px}.bar{max-width:190mm;margin:0 auto 12px;display:flex;justify-content:flex-end}.bar button{font:600 16px Lexend,sans-serif;padding:10px 22px;border-radius:10px;border:0;background:#e0322b;color:#fff;cursor:pointer}.sheet{background:#fff;max-width:190mm;margin:0 auto 24px;padding:14mm;box-shadow:0 1px 4px #0002}
+@media print{body{background:#fff;padding:0}.bar{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}}</style></head><body><div class="bar"><button onclick="print()">Stampa</button></div>${list.map(sheet).join('')}</body></html>`}
+const ps=document.createElement('style');ps.media='print';ps.textContent=SHEET;document.head.append(ps);
+
+/* ---------- Stato (salvato in questo browser) ---------- */
+const KEY='scrivania-tecnologia-v1';
+const S={ed:{},cp:[],have:{},mode:'pic'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const all=()=>{const o=[];for(const b of BASE){o.push(S.ed[b.id]||b);for(const c of S.cp)if(c.lay===b.id)o.push(c)}return o};
+const get=id=>all().find(e=>e.id===id);
+let cur=BASE[0].id,edit=false,on=false,wantEdit=null;
+let inFrame=false;try{inFrame=window.top!==window}catch(e){inFrame=true}
+const dlP=(async()=>{try{return window.claude?.use?await window.claude.use('downloads'):null}catch(e){return null}})();
+
+const view=$('#view'),xl=$('#xl');
+let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
+const missing=ex=>ex.mats.filter(r=>r.k&&!r.a&&S.have[r.k]===false).length;
+
+function renderList(){
+ const L=all();$('#cnt').textContent=L.length+' esperimenti';
+ xl.innerHTML=L.map((e,i)=>{const m=missing(e);return `<li><a href="#${e.id}"${e.id===cur?' aria-current="page"':''}><span class="n">${i+1}</span><span class="t">${esc(e.title)}</span><span class="m">${esc(e.level)}, ${esc(e.time)}${m?` <span class="miss">manca ${m}</span>`:''}</span></a></li>`}).join('');
+ $('#catl').toggleAttribute('aria-current',cur==='materiali');
+}
+function expHtml(ex){
+ const L=LAY[ex.lay],edited=!ex.copy&&!!S.ed[ex.id];
+ const head=edit?`<div class="xh"><div class="xt"><label class="lbl" for="f-title">Titolo</label><input id="f-title" data-f="title" value="${esc(ex.title)}"><label class="lbl" for="f-goal">Obiettivo</label><textarea id="f-goal" data-f="goal">${esc(ex.goal)}</textarea>
+<div class="r3"><div><label class="lbl" for="f-level">Livello</label><input id="f-level" data-f="level" value="${esc(ex.level)}"></div><div><label class="lbl" for="f-time">Tempo</label><input id="f-time" data-f="time" value="${esc(ex.time)}"></div><div><label class="lbl" for="f-volt">Tensione</label><input id="f-volt" data-f="volt" value="${esc(ex.volt)}"></div></div></div>
+<div class="acts"><button class="btn blu" data-act="done">Fine modifiche</button><button class="btn" data-act="${ex.copy?'del':'reset'}">${ex.copy?'Elimina variante':'Ripristina originale'}</button></div></div>`
+ :`<div class="xh"><div class="xt"><div class="pills"><span class="pill">${esc(ex.level)}</span><span class="pill">${esc(ex.time)}</span><span class="pill">${esc(ex.volt)}</span>${ex.copy?'<span class="pill">Variante</span>':''}${edited?'<span class="pill">Modificato</span>':''}</div><h2>${esc(ex.title)}</h2><p class="goal">${esc(ex.goal)}</p></div>
+<div class="acts"><button class="btn" data-act="edit">Modifica</button><button class="btn" data-act="dup">Duplica</button><button class="btn" data-act="print">Stampa scheda</button><button class="btn pri" data-act="dl">Scarica scheda</button></div></div>`;
+ const board=`<div class="board"><div class="bt"><div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="pic" aria-pressed="${S.mode==='pic'}">Disegno</button><button data-act="mode" data-v="sch" aria-pressed="${S.mode==='sch'}">Schema elettrico</button></div><button class="btn${on?'':' pri'}" data-act="on" aria-pressed="${on}">${on?'Spegni':esc(L.act)}</button></div><div id="fig">${draw(ex,S.mode,on,'v')}</div><ul class="leg" id="leg">${legHtml(ex)}</ul></div>`;
+ const opts=r=>[CAT[r.k].n,...CAT[r.k].alt];
+ const mats=edit?`<table class="mt"><tbody>${ex.mats.map((r,i)=>`<tr><td class="q"><input aria-label="Quantità" data-m="${i}" data-mf="q" value="${esc(r.q)}"></td><td>${r.k?`<select aria-label="Materiale" data-m="${i}" data-mf="a">${opts(r).map((o,j)=>`<option value="${j}"${(r.a||0)===j?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input aria-label="Materiale" data-m="${i}" data-mf="t" value="${esc(r.t)}" placeholder="Scrivi il materiale">`}</td><td><button class="x" data-act="mdel" data-i="${i}" aria-label="Togli ${esc(name(r))}">✕</button></td></tr>`).join('')}</tbody></table>
+<div class="addr"><select id="addcat" aria-label="Aggiungi materiale dal catalogo"><option value="">Aggiungi dal catalogo…</option>${Object.entries(CAT).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select><button class="btn" data-act="mfree">Voce libera</button></div><p class="note">Nel menu di ogni materiale trovi i sostituti: il disegno si aggiorna da solo.</p>`
+ :`<table class="mt"><tbody>${ex.mats.map(r=>{const o=r.k?opts(r).filter((x,j)=>j!==(r.a||0)):[];return `<tr><td class="q">${esc(r.q)}</td><td>${esc(name(r))}${o.length?`<span class="alt">Oppure: ${o.map(esc).join('; ')}</span>`:''}${r.k&&!r.a&&S.have[r.k]===false?'<span class="alt miss">Non c’è in classe: scegli un sostituto con «Modifica»</span>':''}</td></tr>`}).join('')}</tbody></table>`;
+ const steps=edit?ex.steps.map((s,i)=>`<div class="srow"><textarea data-s="${i}" aria-label="Passo ${i+1}">${esc(s)}</textarea><button class="x" data-act="sup" data-i="${i}" aria-label="Sposta su il passo ${i+1}">↑</button><button class="x" data-act="sdel" data-i="${i}" aria-label="Togli il passo ${i+1}">✕</button></div>`).join('')+'<button class="btn" data-act="sadd">Aggiungi un passo</button>'
+ :`<ol class="steps">${ex.steps.filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+ const three=edit?`<div class="three"><section><h3>Come funziona</h3><textarea data-f="why" aria-label="Come funziona" style="min-height:160px">${esc(ex.why)}</textarea></section><section><h3>Attenzione</h3><textarea data-f="safety" aria-label="Regole di sicurezza, una per riga" style="min-height:160px">${esc(ex.safety.join('\n'))}</textarea><p class="note">Una regola per riga.</p></section><section><h3>Domande per la classe</h3><textarea data-f="questions" aria-label="Domande, una per riga" style="min-height:160px">${esc(ex.questions.join('\n'))}</textarea><p class="note">Una domanda per riga.</p></section></div>`
+ :`<div class="three"><section><h3>Come funziona</h3><p>${esc(ex.why)}</p></section><section class="warn"><h3>Attenzione</h3><ul>${ex.safety.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section><section><h3>Domande per la classe</h3><ol class="qs">${ex.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section></div>`;
+ return head+board+`<div class="two"><section><h3>Materiali</h3>${mats}</section><section><h3>Come si monta</h3>${steps}</section></div>`+three;
+}
+function catHtml(){
+ const L=all(),need=Object.keys(CAT).filter(k=>S.have[k]===false);
+ let rows='';GROUPS.forEach((g,gi)=>{rows+=`<tr class="g"><td colspan="4">${g}</td></tr>`;for(const [k,c] of Object.entries(CAT)){if(c.g!==gi)continue;const u=L.filter(e=>e.mats.some(m=>m.k===k)).map(e=>e.title);
+  rows+=`<tr><td data-l="Materiale"><b>${esc(c.n)}</b></td><td data-l="Sostituti">${c.alt.map(esc).join('; ')}</td><td data-l="Usato in">${u.length?u.map(esc).join(', '):'Nessun esperimento'}</td><td><label class="chk"><input type="checkbox" data-have="${k}"${S.have[k]!==false?' checked':''}>In classe</label></td></tr>`}});
+ return `<div class="xh"><div class="xt"><h2>Catalogo materiali</h2><p class="goal">Tutto ciò che serve per gli esperimenti, con sostituti facili da trovare. Togli la spunta a ciò che manca in classe: gli esperimenti che lo usano lo segnaleranno.</p></div></div>
+<p class="buy">${need.length?`<b>Da procurare:</b> ${need.map(k=>esc(CAT[k].n)).join('; ')}`:'<b>Tutto disponibile.</b> Nessun materiale da procurare.'}</p>
+<div class="scroll"><table class="ct"><thead><tr><th>Materiale</th><th>Si può sostituire con</th><th>Usato in</th><th>Disponibile</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function render(){renderList();view.className=edit&&cur!=='materiali'?'ed':'';view.innerHTML=cur==='materiali'?catHtml():expHtml(get(cur))}
+function refreshBoard(){const ex=get(cur);const f=$('#fig'),l=$('#leg');if(f)f.innerHTML=draw(ex,S.mode,on,'v');if(l)l.innerHTML=legHtml(ex);renderList()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const nc=h==='materiali'?'materiali':(get(h)?h:BASE[0].id);const changed=nc!==cur;cur=nc;edit=wantEdit===cur;wantEdit=null;on=false;render();if(changed&&window.innerWidth<900)view.scrollIntoView({block:'start'})}
+function ensureEditable(){const ex=get(cur);if(!ex.copy&&!S.ed[cur]){S.ed[cur]=clone(ex);save()}return get(cur)}
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function saveFile(fn,html){
+ const D=await dlP;
+ if(D){try{await D.save({filename:fn,data:html});toast('Scheda scaricata: aprila e premi Stampa')}catch(e){toast(e&&e.code==='declined'?'Download annullato':'Download non disponibile in questa vista')}return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.append(a);a.click();a.remove();toast('Scheda scaricata: aprila e premi Stampa')}catch(e){toast('Download non disponibile in questa vista')}
+}
+function doPrint(list){pc=0;$('#print').innerHTML=list.map(sheet).join('');try{window.print()}catch(e){}if(inFrame)toast('Se la finestra di stampa non si apre, usa «Scarica scheda» e stampa il file.',6000)}
+function arm(b,txt){if(b.dataset.armed)return true;b.dataset.armed='1';const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return false}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='printall')return doPrint(all());
+ if(a==='dlall')return saveFile('schede-elettronica.html',docHtml(all(),'Schede di elettronica'));
+ const ex=get(cur);if(!ex)return;
+ switch(a){
+ case 'edit':ensureEditable();edit=true;render();break;
+ case 'done':edit=false;render();toast('Modifiche salvate in questo browser');break;
+ case 'reset':if(!arm(b,'Clic di nuovo per confermare'))return;delete S.ed[cur];save();edit=false;render();toast('Esperimento riportato all’originale');break;
+ case 'del':if(!arm(b,'Clic di nuovo per eliminare'))return;S.cp=S.cp.filter(c=>c.id!==cur);save();location.hash='#'+ex.lay;break;
+ case 'dup':{const c=clone(ex);c.id=ex.lay+'-variante-'+Date.now().toString(36);c.copy=true;c.title=ex.title+' (variante)';S.cp.push(c);save();wantEdit=c.id;location.hash='#'+c.id;toast('Variante creata: modificala come vuoi');break}
+ case 'mode':S.mode=b.dataset.v;save();render();break;
+ case 'on':on=!on;render();break;
+ case 'print':doPrint([ex]);break;
+ case 'dl':saveFile('scheda-'+slug(ex.title)+'.html',docHtml([ex],ex.title));break;
+ case 'mdel':ensureEditable().mats.splice(i,1);save();render();break;
+ case 'mfree':ensureEditable().mats.push({q:'1',t:''});save();render();{const l=view.querySelectorAll('[data-mf="t"]');l[l.length-1]?.focus()}break;
+ case 'sadd':ensureEditable().steps.push('');save();render();{const l=view.querySelectorAll('[data-s]');l[l.length-1]?.focus()}break;
+ case 'sdel':ensureEditable().steps.splice(i,1);save();render();break;
+ case 'sup':if(i>0){const s=ensureEditable().steps;[s[i-1],s[i]]=[s[i],s[i-1]];save();render();view.querySelector(`[data-s="${i-1}"]`)?.focus()}break;
+ }
+});
+view.addEventListener('input',e=>{
+ const t=e.target;if(!edit||cur==='materiali'||t.id==='addcat')return;const ex=ensureEditable();
+ if(t.dataset.f){const f=t.dataset.f;ex[f]=(f==='safety'||f==='questions')?t.value.split('\n').map(s=>s.trim()).filter(Boolean):t.value;if(f==='title')renderList()}
+ else if(t.dataset.m!=null){const r=ex.mats[+t.dataset.m];if(!r)return;r[t.dataset.mf]=t.dataset.mf==='a'?+t.value:t.value;if(t.dataset.mf!=='q')refreshBoard()}
+ else if(t.dataset.s!=null)ex.steps[+t.dataset.s]=t.value;
+ save();
+});
+view.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='addcat'&&t.value){ensureEditable().mats.push({q:'1',k:t.value,a:0});save();render();return}
+ if(t.dataset.have){S.have[t.dataset.have]=t.checked;save();const y=window.scrollY;render();window.scrollTo(0,y);view.querySelector(`[data-have="${t.dataset.have}"]`)?.focus()}
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
