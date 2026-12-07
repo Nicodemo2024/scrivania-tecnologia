@@ -65,8 +65,17 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.01em;margin:0}
 .seg button[aria-pressed=true]{background:var(--band);color:#fff}
 .cir{display:block;width:100%;height:auto;touch-action:manipulation}
 .ctl{cursor:pointer;outline:none}
-.hit{fill:transparent}
-.ctl:hover .hit,.ctl:focus-visible .hit{fill:rgba(77,124,255,.13);stroke:#4d7cff;stroke-width:2;stroke-dasharray:6 5}
+.hit{fill:transparent;stroke:transparent}
+.mv{cursor:grab;outline:none;touch-action:none}.mv.ctl{cursor:pointer}
+.cir.dragging,.cir.dragging *{cursor:grabbing!important}
+.wend{fill:transparent;cursor:grab;touch-action:none}
+.wend:hover{fill:rgba(77,124,255,.22);stroke:#4d7cff;stroke-width:2}
+.tg{fill:#fff;stroke:#4d7cff;stroke-width:2}
+.th{fill:rgba(77,124,255,.28);stroke:#4d7cff;stroke-width:3}
+.bb{display:flex;gap:8px;flex-wrap:wrap}
+.cir .hp{fill:none!important;stroke-width:26px!important;stroke-linecap:round}
+.mv:hover .hp,.mv:focus-visible .hp{stroke:rgba(77,124,255,.16)!important;stroke-dasharray:none!important}
+.mv:hover .hit,.mv:focus-visible .hit{fill:rgba(77,124,255,.13);stroke:#4d7cff;stroke-width:2;stroke-dasharray:6 5}
 .stat{flex:1 1 100%;order:3;margin:0;font-size:15px;color:var(--mut)}
 .stat::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-right:8px}
 .stat.ok{color:var(--ink);font-weight:600}
@@ -264,20 +273,20 @@ const LAY={
  wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'k',f:'l1.b',to:'bat.b',via:'v'}]},
 'conduttori-isolanti':{act:'Metti una moneta tra i coccodrilli',parts:[BAT('pila45','4,5 V'),{id:'g',t:'gap',k:'cocco',x:170,y:110},{id:'l1',t:'bulb',k:'lamp',x:430,y:110}],
  wires:[{c:'r',f:'bat.a',to:'g.a',via:'h'},{c:'r',f:'g.b',to:'l1.a'},{c:'k',f:'l1.b',to:'bat.b',via:'v'}]},
-'serie':{act:'Chiudi l’interruttore',glow:.45,parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:150,y:100},{id:'l1',t:'bulb',k:'lamp',x:330,y:100},{id:'l2',t:'bulb',k:'lamp',x:470,y:100}],
+'serie':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:150,y:100},{id:'l1',t:'bulb',k:'lamp',x:330,y:100},{id:'l2',t:'bulb',k:'lamp',x:470,y:100}],
  wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'b',f:'l1.b',to:'l2.a'},{c:'k',f:'l2.b',to:'bat.b',via:'v'}]},
 'parallelo':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:170,y:90},{id:'l1',t:'bulb',k:'lamp',x:420,y:90},{id:'l2',t:'bulb',k:'lamp',x:420,y:190}],
- wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'r',f:[330,90],to:'l2.a',via:'v'},{c:'k',f:'l1.b',to:'bat.b',via:[[510,90],[510,290]]},{c:'k',f:'l2.b',to:[510,190]}],dots:[[330,90],[510,190]]},
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'l1.a'},{c:'r',f:'l1.a',to:'l2.a'},{c:'k',f:'l1.b',to:'l2.b'},{c:'k',f:'l2.b',to:'bat.b',via:'v'}]},
 'led':{act:'Chiudi l’interruttore',parts:[BAT('pila45','4,5 V'),{id:'sw',t:'sw',k:'graffetta',x:160,y:110},{id:'r',t:'res',k:'res',x:320,y:110},{id:'d',t:'led',k:'led',x:470,y:110}],
  wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'r.a'},{c:'r',f:'r.b',to:'d.a'},{c:'k',f:'d.b',to:'bat.b',via:'v'}]},
 'ventilatore':{act:'Chiudi l’interruttore',parts:[BAT('pila3','3 V'),{id:'sw',t:'sw',k:'graffetta',x:170,y:140},{id:'m',t:'motor',k:'motor',x:430,y:140}],
  wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'m.a'},{c:'k',f:'m.b',to:'bat.b',via:'v'}]},
 'filo-che-scotta':{act:'Tocca il percorso con l’anello',parts:[{id:'tr',t:'track',k:'nudo',x1:110,x2:500,x:300,y:100},{id:'ri',t:'ring',k:'manico',x:440,y:250},{id:'bz',t:'buzz',k:'buzz',x:110,y:215,r:90},BAT('pila45','4,5 V',330,290)],
  wires:[{c:'r',f:'bat.a',to:'bz.b',via:'h'},{c:'b',f:'bz.a',to:'tr.a'},{c:'k',f:'ri.a',to:'bat.b',via:'v'}]},
-'elettromagnete':{act:'Premi il pulsante',parts:[BAT('pila15','1,5 V'),{id:'sw',t:'btn',k:'pulsante',x:170,y:110},{id:'co',t:'coil',k:'smaltato',x:400,y:130},{id:'ch',t:'none',k:'chiodo',x:340,y:130,m:[0,-34]},{id:'cl',t:'none',k:'clip',x:505,y:200,m:[24,-36]}],
- wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'co.a',via:[[300,110],[300,160]]},{c:'k',f:'co.b',to:'bat.b',via:'v'}]},
-'pila-limone':{act:'Collega l’ultimo filo',glow:.6,parts:[{id:'l1',t:'lemon',k:'limone',x:140,y:230},{id:'l2',t:'lemon',k:'limone',x:300,y:230},{id:'l3',t:'lemon',k:'limone',x:460,y:230,def:false},{id:'d',t:'led',k:'led',x:300,y:80,flip:1,m:[-40,-28]},{id:'zn',t:'none',k:'zinco',x:96,y:208},{id:'cu',t:'none',k:'rame',x:188,y:252}],
- wires:[{c:'r',f:'l3.b',to:'d.a',via:'v'},{c:'k',f:'d.b',to:'l1.a',via:'h'},{c:'b',f:'l1.b',to:'l2.a',via:[[160,205],[280,205]]},{c:'b',f:'l2.b',to:'l3.a',via:[[320,205],[440,205]]}]}
+'elettromagnete':{act:'Premi il pulsante',parts:[BAT('pila15','1,5 V'),{id:'sw',t:'btn',k:'pulsante',x:170,y:110},{id:'co',t:'coil',k:'smaltato',x:400,y:130},{id:'ch',t:'none',k:'chiodo',x:340,y:130,m:[0,-34],at:'co'},{id:'cl',t:'none',k:'clip',x:505,y:200,m:[24,-36],at:'co'}],
+ wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'co.a'},{c:'k',f:'co.b',to:'bat.b',via:'v'}]},
+'pila-limone':{act:'Collega l’ultimo filo',parts:[{id:'l1',t:'lemon',k:'limone',x:140,y:230},{id:'l2',t:'lemon',k:'limone',x:300,y:230},{id:'l3',t:'lemon',k:'limone',x:460,y:230,def:false},{id:'d',t:'led',k:'led',x:300,y:80,flip:1,m:[-40,-28]},{id:'zn',t:'none',k:'zinco',x:96,y:208,at:'l1'},{id:'cu',t:'none',k:'rame',x:188,y:252,at:'l1'}],
+ wires:[{c:'r',f:'l3.b',to:'d.a',via:'v'},{c:'k',f:'d.b',to:'l1.a',via:'h'},{c:'b',f:'l1.b',to:'l2.a',via:'u'},{c:'b',f:'l2.b',to:'l3.a',via:'u'}]}
 };
 
 /* ---------- Disegno dei componenti ---------- */
@@ -333,59 +342,107 @@ const SMP=[{n:'niente',t:'Niente',c:0,d:`<text y="6" text-anchor="middle" font-s
 {n:'tappo di plastica',t:'Il tappo di plastica',c:0,d:'<circle r="10" fill="#2f6fd6"/><circle r="6" fill="none" stroke="#7aa2f0" stroke-width="2"/>'},
 {n:'stagnola',t:'La stagnola',c:1,d:'<path d="M-10 -6l5-3 6 2 5-2 4 6-3 5 2 5-6 1-5-2-6 2-3-5z" fill="#dde1e7" stroke="#8d96a3"/>'}];
 const CTL={bat:'Pila',sw:'Interruttore',btn:'Pulsante',lemon:'Limone',gap:'Oggetto tra i coccodrilli',ring:'Anello del gioco'};
-const HIT={bat:[-62,-40,124,96],sw:[-52,-44,104,64],btn:[-50,-36,100,56],lemon:[-58,-36,116,116],gap:[-50,-26,100,68]};
+const HIT={bat:[-62,-40,124,96],sw:[-52,-44,104,64],btn:[-50,-36,100,56],lemon:[-58,-36,116,116],gap:[-50,-26,100,68],bulb:[-44,-62,88,78],led:[-34,-44,68,52],res:[-44,-14,88,28],motor:[-44,-56,88,80],buzz:[-40,-30,80,60],coil:[-66,-16,130,52]};
 const isOn=(p,s)=>p.t==='gap'?!!SMP[s[p.id]||0].c:!!s[p.id];
 function defState(L){const s={};for(const p of L.parts)if(CTL[p.t])s[p.id]=p.def!==undefined?p.def:p.t==='gap'?0:(p.t==='bat'||p.t==='lemon');return s}
 function allState(L,v){const s={};for(const p of L.parts)if(CTL[p.t])s[p.id]=p.t==='gap'?(v?1:0):v;return s}
-function status(L,s){
+/* ---------- Simulazione: morsetti, fili e corrente ---------- */
+const TERM=p=>p.t==='none'?[]:ABS[p.t]?['a']:['a','b'];
+function tp(p,t){if(p.t==='track')return [p.x1,p.y+40];if(p.t==='ring')return [p.x,p.y];const tl=TL[p.t]||[[-LEN[p.t],0],[LEN[p.t],0]];let [x,y]=tl[t==='a'?0:1];if(p.flip)x=-x;if(p.r===90)[x,y]=[-y,x];return [p.x+x,p.y+y]}
+const tpk=(parts,r)=>{const [i,t]=r.split('.');return tp(parts.find(q=>q.id===i),t)};
+const endP=(parts,r)=>Array.isArray(r)?r:tpk(parts,r);
+function wpts(x,A,B){const v=x.via;
+ if(v==='h')return [A,[B[0],A[1]],B];
+ if(v==='v')return [A,[A[0],B[1]],B];
+ if(v==='u'){const y=Math.min(A[1],B[1])-25;return [A,[A[0],y],[B[0],y],B]}
+ const m=(A[0]+B[0])/2;return [A,[m,A[1]],[m,B[1]],B]}
+const allTerms=L=>{const o=[];for(const p of L.parts)for(const t of TERM(p))o.push({key:p.id+'.'+t,id:p.id,P:tp(p,t)});return o};
+const hyp=(A,B)=>Math.hypot(A[0]-B[0],A[1]-B[1]);
+const VOLT=p=>p.t==='lemon'?-.9:(parseFloat(String(p.txt).replace(',','.'))||4.5);
+const RES={bulb:15,res:100,motor:10,buzz:50,coil:2};
+const OFFMSG={bat:'Manca la pila: clicca sulla pila per inserirla.',sw:'L’interruttore è aperto: clicca sulla graffetta per chiuderlo.',btn:'Il pulsante non è premuto: tienilo premuto con il mouse.',lemon:'Un limone non ha gli elettrodi: clicca sul limone per infilarli.',ring:'L’anello non tocca il percorso: clicca sull’anello.'};
+function sim(L,s){
+ const par={},f=k=>{while(par[k]!==k){par[k]=par[par[k]];k=par[k]}return k},un=(a,b)=>{par[f(a)]=f(b)};
+ const T=allTerms(L);for(const t of T)par[t.key]=t.key;
+ for(const w of L.wires)if(typeof w.f==='string'&&typeof w.to==='string'&&w.f in par&&w.to in par)un(w.f,w.to);
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++)if(T[i].id!==T[j].id&&hyp(T[i].P,T[j].P)<2)un(T[i].key,T[j].key);
+ const idx={};let n=0;const nd=k=>{const r=f(k);if(!(r in idx))idx[r]=n++;return idx[r]};
+ const E=[],el=(p,a,b,g,e,o)=>E.push(Object.assign({p,a:nd(a),b:nd(b),g,e},o));
+ const trk=L.parts.find(q=>q.t==='track');
+ for(const p of L.parts){const A=p.id+'.a',B=p.id+'.b';
+  if(p.t==='bat'||p.t==='lemon'){if(s[p.id])el(p,A,B,p.t==='bat'?1:.01,VOLT(p),{src:1})}
+  else if(p.t==='sw'||p.t==='btn'||p.t==='gap'){if(isOn(p,s))el(p,A,B,100,0)}
+  else if(p.t==='ring'){if(s[p.id]&&trk)el(p,A,trk.id+'.a',100,0)}
+  else if(p.t==='led')el(p,A,B,1/20,1.8,{led:1,cond:1});
+  else if(RES[p.t])el(p,A,B,1/RES[p.t],0)}
+ const solve=()=>{const G=Array.from({length:n},()=>new Float64Array(n+1));
+  for(let i=0;i<n;i++)G[i][i]=1e-9;
+  for(const x of E){if(x.led&&!x.cond)continue;const {a,b,g,e}=x;G[a][a]+=g;G[b][b]+=g;G[a][b]-=g;G[b][a]-=g;G[a][n]+=g*e;G[b][n]-=g*e}
+  for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(G[r][i])>Math.abs(G[m][i]))m=r;[G[i],G[m]]=[G[m],G[i]];
+   for(let r=0;r<n;r++){if(r===i)continue;const k=G[r][i]/G[i][i];if(k)for(let c=i;c<=n;c++)G[r][c]-=k*G[i][c]}}
+  return G.map((r,i)=>r[n]/r[i])};
+ let V=[];for(let it=0;it<8;it++){V=solve();let ch=0;
+  for(const x of E)if(x.led){const d=V[x.a]-V[x.b];if(x.cond&&d<x.e){x.cond=0;ch=1}else if(!x.cond&&d>x.e+1e-6){x.cond=1;ch=1}}
+  if(!ch)break}
+ const I={};for(const x of E){x.I=x.led&&!x.cond?0:x.g*(V[x.a]-V[x.b]-x.e);I[x.p.id]=Math.abs(x.I);if(x.p.t==='ring')I[trk.id]=Math.abs(x.I)}
+ const lit={},glow={};
+ for(const p of L.parts){const i=I[p.id]||0;
+  lit[p.id]=p.t==='led'?i>4e-4:p.t==='bulb'||p.t==='motor'?i>.03:p.t==='buzz'?i>.003:p.t==='coil'?i>.08:false;
+  glow[p.id]=p.t==='bulb'?Math.max(.3,Math.min(1.15,i/.28)):p.t==='led'?Math.min(1,.3+.7*Math.sqrt(i/.02)):1}
+ const wf=L.wires.map(w=>typeof w.f==='string'&&typeof w.to==='string'&&(I[w.f.split('.')[0]]||0)>2e-4&&(I[w.to.split('.')[0]]||0)>2e-4);
+ const R={lit,glow,wf,ok:false};
+ const short=E.find(x=>x.src&&Math.abs(x.I)>.6*Math.abs(x.e)*x.g);
+ if(short)return Object.assign(R,{msg:`Cortocircuito! Il + e il − ${short.p.t==='lemon'?'di un limone':'della pila'} sono collegati senza niente in mezzo: la pila si scalda e si scarica. Sposta il filo.`});
+ if(L.parts.some(p=>lit[p.id])){const g=L.parts.find(p=>p.t==='gap'&&isOn(p,s));
+  R.ok=true;R.msg=E.some(x=>x.led&&x.I>.06)?'Attenzione: il LED riceve troppa corrente e si brucia! Mettigli prima la resistenza.':g?`${SMP[s[g.id]].t} è un conduttore: la corrente passa!`:'Circuito chiuso: la corrente passa!';return R}
  for(const p of L.parts){if(!CTL[p.t]||isOn(p,s))continue;
-  if(p.t==='bat')return {ok:false,msg:'Manca la pila: clicca sulla pila per inserirla.'};
-  if(p.t==='sw')return {ok:false,msg:'L’interruttore è aperto: clicca sulla graffetta per chiuderlo.'};
-  if(p.t==='btn')return {ok:false,msg:'Il pulsante non è premuto: tienilo premuto con il mouse.'};
-  if(p.t==='lemon')return {ok:false,msg:'Un limone non ha gli elettrodi: clicca sul limone per infilarli.'};
-  if(p.t==='gap')return {ok:false,msg:s[p.id]?`${SMP[s[p.id]].t} è isolante: la corrente non passa. Clicca per provare un altro oggetto.`:'Tra i coccodrilli non c’è niente: clicca per provare un oggetto.'};
-  if(p.t==='ring')return {ok:false,msg:'L’anello non tocca il percorso: clicca sull’anello.'};}
- const g=L.parts.find(p=>p.t==='gap');
- return {ok:true,msg:g?`${SMP[s[g.id]].t} è un conduttore: la corrente passa!`:'Circuito chiuso: la corrente passa!'};
-}
+  R.msg=p.t==='gap'?(s[p.id]?`${SMP[s[p.id]].t} è isolante: la corrente non passa. Clicca per provare un altro oggetto.`:'Tra i coccodrilli non c’è niente: clicca per provare un oggetto.'):OFFMSG[p.t];return R}
+ if(L.wires.some(w=>Array.isArray(w.f)||Array.isArray(w.to)))R.msg='Un filo è staccato: trascina la sua punta vicino a un morsetto e si aggancia da solo.';
+ else if(E.some(x=>x.led&&!x.cond&&V[x.a]-V[x.b]<-.5))R.msg='Il LED è al contrario: scambia i suoi due fili (la gamba lunga, +, va verso il + della pila).';
+ else if(E.some(x=>x.led&&!x.cond&&V[x.a]-V[x.b]>.3))R.msg='La tensione non basta per accendere il LED: servono più limoni in fila.';
+ else R.msg='La corrente non passa: controlla i collegamenti, oppure premi «Rimetti in ordine».';
+ return R}
+const status=sim;
+const allOn=(L,s)=>L.parts.every(p=>!CTL[p.t]||isOn(p,s));
 function ctlLabel(p,s){const v=s[p.id];return CTL[p.t]+': '+(p.t==='gap'?SMP[v||0].n:p.t==='bat'?(v?'inserita':'tolta'):p.t==='lemon'?(v?'elettrodi infilati':'elettrodi tolti'):p.t==='btn'?(v?'premuto':'rilasciato'):p.t==='ring'?(v?'tocca il percorso':'non tocca il percorso'):(v?'chiuso':'aperto'))}
 
 function nums(L){const o={};let n=0;for(const p of L.parts)if(p.k&&!(p.k in o))o[p.k]=++n;return o}
 function name(r){if(r.t!=null)return r.t;const c=CAT[r.k];if(!c)return '';return r.a?(c.alt[r.a-1]||c.n):c.n}
 function lbl(ex,k){const r=ex.mats.find(m=>m.k===k);return r?name(r):CAT[k].n}
 
-function draw(ex,mode,st,P,live){
- const L=LAY[ex.lay],pic=mode==='pic',g=L.glow||1,parts=L.parts,on=status(L,st).ok;
- const tp=(p,t)=>{if(p.t==='track')return [p.x1,p.y+40];if(p.t==='ring')return [p.x,p.y];const tl=TL[p.t]||[[-LEN[p.t],0],[LEN[p.t],0]];let [x,y]=tl[t==='a'?0:1];if(p.flip)x=-x;if(p.r===90)[x,y]=[-y,x];return [p.x+x,p.y+y]};
- const pt=r=>{if(Array.isArray(r))return r;const [i,t]=r.split('.');return tp(parts.find(q=>q.id===i),t)};
- let w='',fl='';
- for(const x of L.wires){
-  const A=pt(x.f),B=pt(x.to);
-  const ps=x.via==='h'?[A,[B[0],A[1]],B]:x.via==='v'?[A,[A[0],B[1]],B]:[A,...(x.via||[]),B];
-  const d=ps.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join('');
-  if(pic){w+=`<path d="${d}" stroke="${WC[x.c]}" stroke-width="6"/><path d="${d}" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" transform="translate(-1 -1.5)"/>`;
-   for(const [e,Q] of [[x.f,A],[x.to,B]])if(typeof e==='string')w+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="3.4" fill="${CU}"/>`;}
+function draw(ex,mode,st,P,live,L=LAY[ex.lay]){
+ const pic=mode==='pic',parts=L.parts,R=sim(L,st),on=R.ok,pt=r=>endP(parts,r);
+ let w='',fl='',ends='';const cnt={};
+ L.wires.forEach((x,i)=>{
+  const A=pt(x.f),B=pt(x.to),d=wpts(x,A,B).map((q,j)=>(j?'L':'M')+q[0]+' '+q[1]).join('');
+  if(pic)w+=`<path d="${d}" stroke="${WC[x.c]}" stroke-width="6"/><path d="${d}" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" transform="translate(-1 -1.5)"/>`;
   else w+=`<path d="${d}" stroke="var(--ink)" stroke-width="2.5"/>`;
-  if(on)fl+=`<path class="flow" d="${d}" stroke="${pic?'#ffe45c':'#e0322b'}" stroke-width="${pic?2.6:2.2}"/>`;
- }
- const dots=(L.dots||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${pic?5.5:4}" fill="${pic?'#23262e':'var(--ink)'}"/>`).join('');
+  for(const [e,Q,k] of [[x.f,A,'f'],[x.to,B,'to']]){
+   if(typeof e==='string'){cnt[e]=(cnt[e]||0)+1;if(pic)w+=`<circle cx="${Q[0]}" cy="${Q[1]}" r="3.4" fill="${CU}"/>`}
+   else w+=pic?`<circle cx="${Q[0]}" cy="${Q[1]}" r="5" fill="${CU}" stroke="#7a4a21" stroke-width="1.5"/>`:`<circle cx="${Q[0]}" cy="${Q[1]}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
+   if(live)ends+=`<circle class="wend" data-w="${i}" data-e="${k}" cx="${Q[0]}" cy="${Q[1]}" r="9"/>`}
+  if(R.wf[i])fl+=`<path class="flow" d="${d}" stroke="${pic?'#ffe45c':'#e0322b'}" stroke-width="${pic?2.6:2.2}"/>`;
+ });
+ const dots=Object.keys(cnt).filter(k=>cnt[k]>1).map(k=>{const [x,y]=pt(k);return `<circle cx="${x}" cy="${y}" r="${pic?5.5:4}" fill="${pic?'#23262e':'var(--ink)'}"/>`}).join('');
  let ph='';
  for(const p of parts){
-  const c=CTL[p.t],v=c?(p.t==='gap'?(st[p.id]||0):isOn(p,st)):on;
-  const cA=c&&live?` class="ctl" data-id="${p.id}" data-t="${p.t}" tabindex="0" role="button" aria-label="${esc(ctlLabel(p,st))}"`:'';
-  if(ABS[p.t]){let h='';if(cA){const T=parts.find(q=>q.t==='track'),y0=fy(T,p.x)-28;h=`<rect class="hit" x="${p.x-26}" y="${y0}" width="52" height="${p.y-y0+6}" rx="10"/>`}
+  const c=CTL[p.t],v=c?(p.t==='gap'?(st[p.id]||0):isOn(p,st)):R.lit[p.id],g=R.glow[p.id];
+  const cA=live&&p.t!=='none'?` class="mv${c?' ctl':''}" data-id="${p.id}" data-t="${p.t}" tabindex="0" role="${c?'button':'img'}" aria-roledescription="${c?'comando spostabile':'pezzo spostabile'}" aria-label="${esc(c?ctlLabel(p,st):lbl(ex,p.k))}"`:'';
+  if(ABS[p.t]){let h='';if(cA){if(p.t==='ring'){const T=parts.find(q=>q.t==='track'),y0=fy(T,p.x)-28;h=`<rect class="hit" x="${p.x-26}" y="${y0}" width="52" height="${p.y-y0+6}" rx="10"/>`}else h=`<path class="hit hp" d="${trD(p,p.x1,p.x2)}M${p.x1} ${p.y}V${p.y+40}"/>`}
    ph+=`<g${cA}>${h}${pic?PIC[p.t](p,v,parts):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">${SCH[p.t](p,v,parts)}</g>`}</g>`;continue}
   const body=pic?PIC[p.t](p,v,g,P):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${SCH[p.t](p,v)}</g>`;
-  const hb=cA?`<rect class="hit" x="${HIT[p.t][0]}" y="${HIT[p.t][1]}" width="${HIT[p.t][2]}" height="${HIT[p.t][3]}" rx="10"/>`:'';
+  const hb=cA&&HIT[p.t]?`<rect class="hit" x="${HIT[p.t][0]}" y="${HIT[p.t][1]}" width="${HIT[p.t][2]}" height="${HIT[p.t][3]}" rx="10"/>`:'';
   ph+=`<g${cA} transform="translate(${p.x} ${p.y})${p.r?` rotate(${p.r})`:''}${p.flip?' scale(-1 1)':''}">${hb}${body}</g>`;
  }
  const N=nums(L),done=new Set();let mk='';
  for(const p of parts){if(!p.k||done.has(p.k))continue;done.add(p.k);if(!pic&&p.t==='none')continue;
   const m=p.m||MK[p.t],x=p.x+m[0],y=p.y+m[1];
   mk+=`<circle cx="${x}" cy="${y}" r="13" fill="${pic?'#e0322b':'var(--ink)'}" stroke="${pic?'#fff':'var(--paper)'}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${pic?'#fff':'var(--paper)'}">${N[p.k]}</text>`}
+ let ov='';
+ if(live&&ui.drag){ov=allTerms(L).map(t=>`<circle class="tg" cx="${t.P[0]}" cy="${t.P[1]}" r="5"/>`).join('');if(ui.hl)ov+=`<circle class="th" cx="${ui.hl[0]}" cy="${ui.hl[1]}" r="15"/>`}
  const defs=`<defs><pattern id="${P}w" width="600" height="46" patternUnits="userSpaceOnUse"><rect width="600" height="46" fill="var(--wood)"/><path d="M0 12C120 6 240 18 380 11S560 8 600 13M0 33C160 38 300 27 440 34S560 36 600 31" fill="none" stroke="var(--grain)" stroke-width="1.6"/></pattern><pattern id="${P}g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern><radialGradient id="${P}y"><stop offset="0" stop-color="#ffe76a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd000" stop-opacity="0"/></radialGradient><radialGradient id="${P}r"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient></defs>`;
  const board=pic?`<rect x="24" y="26" width="560" height="320" rx="12" fill="#0002"/><rect x="20" y="20" width="560" height="320" rx="12" fill="url(#${P}w)" stroke="var(--woodd)" stroke-width="2"/>`:`<rect width="600" height="360" fill="var(--paper)"/><rect width="600" height="360" fill="url(#${P}g)"/>`;
- return `<svg class="cir${on?' on':''}" viewBox="0 0 600 360" role="${live?'group':'img'}" aria-label="${esc(ex.title)}: ${pic?'disegno del montaggio':'schema elettrico'}" font-family="Lexend,system-ui,sans-serif">${defs}${board}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${w}${fl}</g>${dots}${ph}${mk}</svg>`;
+ return `<svg class="cir${on?' on':''}${live&&ui.drag?' dragging':''}" viewBox="0 0 600 360" role="${live?'group':'img'}" aria-label="${esc(ex.title)}: ${pic?'disegno del montaggio':'schema elettrico'}" font-family="Lexend,system-ui,sans-serif">${defs}${board}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${w}${fl}</g>${dots}${ph}<g pointer-events="none">${mk}</g>${ends}<g pointer-events="none">${ov}</g></svg>`;
 }
 function legend(ex){const N=nums(LAY[ex.lay]);return Object.keys(N).map(k=>({n:N[k],t:lbl(ex,k)}))}
 function legHtml(ex){const b=ex.mats.find(m=>m.k==='balsa');return legend(ex).map(o=>`<li><b>${o.n}</b>${esc(o.t)}</li>`).join('')+(b?`<li class="w">Base: ${esc(name(b))}</li>`:'')+'<li class="w">Fili: rosso verso il +, nero verso il −</li>'}
@@ -436,7 +493,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const all=()=>{const o=[];for(const b of BASE){o.push(S.ed[b.id]||b);for(const c of S.cp)if(c.lay===b.id)o.push(c)}return o};
 const get=id=>all().find(e=>e.id===id);
-let cur=BASE[0].id,edit=false,st={},pressed=null,wantEdit=null;
+let cur=BASE[0].id,edit=false,st={},pressed=null,wantEdit=null,wk=null,drag=null,ui={};
 let inFrame=false;try{inFrame=window.top!==window}catch(e){inFrame=true}
 const dlP=(async()=>{try{return window.claude?.use?await window.claude.use('downloads'):null}catch(e){return null}})();
 
@@ -450,13 +507,13 @@ function renderList(){
  $('#catl').toggleAttribute('aria-current',cur==='materiali');
 }
 function expHtml(ex){
- const L=LAY[ex.lay],edited=!ex.copy&&!!S.ed[ex.id];
+ const edited=!ex.copy&&!!S.ed[ex.id],R=status(wk,st);
  const head=edit?`<div class="xh"><div class="xt"><label class="lbl" for="f-title">Titolo</label><input id="f-title" data-f="title" value="${esc(ex.title)}"><label class="lbl" for="f-goal">Obiettivo</label><textarea id="f-goal" data-f="goal">${esc(ex.goal)}</textarea>
 <div class="r3"><div><label class="lbl" for="f-level">Livello</label><input id="f-level" data-f="level" value="${esc(ex.level)}"></div><div><label class="lbl" for="f-time">Tempo</label><input id="f-time" data-f="time" value="${esc(ex.time)}"></div><div><label class="lbl" for="f-volt">Tensione</label><input id="f-volt" data-f="volt" value="${esc(ex.volt)}"></div></div></div>
 <div class="acts"><button class="btn blu" data-act="done">Fine modifiche</button><button class="btn" data-act="${ex.copy?'del':'reset'}">${ex.copy?'Elimina variante':'Ripristina originale'}</button></div></div>`
  :`<div class="xh"><div class="xt"><div class="pills"><span class="pill">${esc(ex.level)}</span><span class="pill">${esc(ex.time)}</span><span class="pill">${esc(ex.volt)}</span>${ex.copy?'<span class="pill">Variante</span>':''}${edited?'<span class="pill">Modificato</span>':''}</div><h2>${esc(ex.title)}</h2><p class="goal">${esc(ex.goal)}</p></div>
 <div class="acts"><button class="btn" data-act="edit">Modifica</button><button class="btn" data-act="dup">Duplica</button><button class="btn" data-act="print">Stampa scheda</button><button class="btn pri" data-act="dl">Scarica scheda</button></div></div>`;
- const board=`<div class="board"><div class="bt"><div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="pic" aria-pressed="${S.mode==='pic'}">Disegno</button><button data-act="mode" data-v="sch" aria-pressed="${S.mode==='sch'}">Schema elettrico</button></div><button class="btn" data-act="on" id="allb">${status(L,st).ok?'Spegni tutto':'Accendi tutto'}</button><p class="stat${status(L,st).ok?' ok':''}" id="stat">${status(L,st).msg}</p></div><div id="fig">${draw(ex,S.mode,st,'v',true)}</div><p class="hint">Clicca nel disegno su pile, interruttori, pulsanti e limoni per accendere o spegnere il circuito. Il pulsante va tenuto premuto.</p><ul class="leg" id="leg">${legHtml(ex)}</ul></div>`;
+ const board=`<div class="board"><div class="bt"><div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="pic" aria-pressed="${S.mode==='pic'}">Disegno</button><button data-act="mode" data-v="sch" aria-pressed="${S.mode==='sch'}">Schema elettrico</button></div><div class="bb"><button class="btn" data-act="on" id="allb">${allOn(wk,st)?'Spegni tutto':'Accendi tutto'}</button><button class="btn" data-act="tidy">Rimetti in ordine</button></div><p class="stat${R.ok?' ok':''}" id="stat">${R.msg}</p></div><div id="fig">${draw(ex,S.mode,st,'v',true,wk)}</div><p class="hint"><b>Clicca</b> su pile, interruttori e limoni per accendere o spegnere (il pulsante va tenuto premuto). <b>Trascina</b> i pezzi per spostarli: i fili li seguono. Trascina la <b>punta di un filo</b> per staccarla: vicino a un morsetto si aggancia da sola. Anche due pezzi avvicinati si attaccano tra loro.</p><ul class="leg" id="leg">${legHtml(ex)}</ul></div>`;
  const opts=r=>[CAT[r.k].n,...CAT[r.k].alt];
  const mats=edit?`<table class="mt"><tbody>${ex.mats.map((r,i)=>`<tr><td class="q"><input aria-label="Quantità" data-m="${i}" data-mf="q" value="${esc(r.q)}"></td><td>${r.k?`<select aria-label="Materiale" data-m="${i}" data-mf="a">${opts(r).map((o,j)=>`<option value="${j}"${(r.a||0)===j?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input aria-label="Materiale" data-m="${i}" data-mf="t" value="${esc(r.t)}" placeholder="Scrivi il materiale">`}</td><td><button class="x" data-act="mdel" data-i="${i}" aria-label="Togli ${esc(name(r))}">✕</button></td></tr>`).join('')}</tbody></table>
 <div class="addr"><select id="addcat" aria-label="Aggiungi materiale dal catalogo"><option value="">Aggiungi dal catalogo…</option>${Object.entries(CAT).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select><button class="btn" data-act="mfree">Voce libera</button></div><p class="note">Nel menu di ogni materiale trovi i sostituti: il disegno si aggiorna da solo.</p>`
@@ -476,9 +533,9 @@ function catHtml(){
 <div class="scroll"><table class="ct"><thead><tr><th>Materiale</th><th>Si può sostituire con</th><th>Usato in</th><th>Disponibile</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function render(){renderList();view.className=edit&&cur!=='materiali'?'ed':'';view.innerHTML=cur==='materiali'?catHtml():expHtml(get(cur))}
-function updFig(fid){const ex=get(cur),L=LAY[ex.lay],r=status(L,st),f=$('#fig');if(!f)return;f.innerHTML=draw(ex,S.mode,st,'v',true);const t=$('#stat');t.textContent=r.msg;t.classList.toggle('ok',r.ok);$('#allb').textContent=r.ok?'Spegni tutto':'Accendi tutto';if(fid)f.querySelector(`[data-id="${fid}"]`)?.focus()}
+function updFig(fid){const ex=get(cur),f=$('#fig');if(!f||!wk)return;const r=status(wk,st);f.innerHTML=draw(ex,S.mode,st,'v',true,wk);const t=$('#stat');t.textContent=r.msg;t.classList.toggle('ok',r.ok);$('#allb').textContent=allOn(wk,st)?'Spegni tutto':'Accendi tutto';if(fid)f.querySelector(`[data-id="${fid}"]`)?.focus()}
 function refreshBoard(){const ex=get(cur);const l=$('#leg');updFig();if(l)l.innerHTML=legHtml(ex);renderList()}
-function route(){const h=decodeURIComponent(location.hash.slice(1));const nc=h==='materiali'?'materiali':(get(h)?h:BASE[0].id);const changed=nc!==cur;cur=nc;edit=wantEdit===cur;wantEdit=null;st=cur==='materiali'?{}:defState(LAY[get(cur).lay]);render();if(changed&&window.innerWidth<900)view.scrollIntoView({block:'start'})}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const nc=h==='materiali'?'materiali':(get(h)?h:BASE[0].id);const changed=nc!==cur;cur=nc;edit=wantEdit===cur;wantEdit=null;wk=cur==='materiali'?null:clone(LAY[get(cur).lay]);st=wk?defState(wk):{};render();if(changed&&window.innerWidth<900)view.scrollIntoView({block:'start'})}
 function ensureEditable(){const ex=get(cur);if(!ex.copy&&!S.ed[cur]){S.ed[cur]=clone(ex);save()}return get(cur)}
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function saveFile(fn,html){
@@ -501,7 +558,8 @@ document.addEventListener('click',e=>{
  case 'del':if(!arm(b,'Clic di nuovo per eliminare'))return;S.cp=S.cp.filter(c=>c.id!==cur);save();location.hash='#'+ex.lay;break;
  case 'dup':{const c=clone(ex);c.id=ex.lay+'-variante-'+Date.now().toString(36);c.copy=true;c.title=ex.title+' (variante)';S.cp.push(c);save();wantEdit=c.id;location.hash='#'+c.id;toast('Variante creata: modificala come vuoi');break}
  case 'mode':S.mode=b.dataset.v;save();render();break;
- case 'on':{const L=LAY[ex.lay];st=allState(L,!status(L,st).ok);updFig();break}
+ case 'on':st=allState(wk,!allOn(wk,st));updFig();break;
+ case 'tidy':wk=clone(LAY[ex.lay]);updFig();toast('Montaggio rimesso in ordine');break;
  case 'print':doPrint([ex]);break;
  case 'dl':saveFile('scheda-'+slug(ex.title)+'.html',docHtml([ex],ex.title));break;
  case 'mdel':ensureEditable().mats.splice(i,1);save();render();break;
@@ -523,12 +581,51 @@ view.addEventListener('change',e=>{
  if(t.id==='addcat'&&t.value){ensureEditable().mats.push({q:'1',k:t.value,a:0});save();render();return}
  if(t.dataset.have){S.have[t.dataset.have]=t.checked;save();const y=window.scrollY;render();window.scrollTo(0,y);view.querySelector(`[data-have="${t.dataset.have}"]`)?.focus()}
 });
-function toggle(id){const p=LAY[get(cur).lay].parts.find(q=>q.id===id);if(!p)return;st[id]=p.t==='gap'?((st[id]||0)+1)%SMP.length:!st[id];updFig(id)}
-view.addEventListener('click',e=>{const c=e.target.closest('.ctl');if(!c||c.dataset.t==='btn')return;toggle(c.dataset.id)});
-view.addEventListener('pointerdown',e=>{const c=e.target.closest('.ctl[data-t="btn"]');if(!c)return;e.preventDefault();pressed=c.dataset.id;st[pressed]=true;updFig()});
+function toggle(id){const p=wk.parts.find(q=>q.id===id);if(!p)return;st[id]=p.t==='gap'?((st[id]||0)+1)%SMP.length:!st[id];updFig(id)}
 const release=()=>{if(!pressed)return;st[pressed]=false;const id=pressed;pressed=null;updFig(id)};
-document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
-view.addEventListener('keydown',e=>{const c=e.target.closest('.ctl');if(!c||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();if(e.repeat)return;if(c.dataset.t==='btn'){pressed=c.dataset.id;st[pressed]=true;updFig(pressed)}else toggle(c.dataset.id)});
+/* ---------- Trascinare pezzi e fili ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),snap=v=>Math.round(v/10)*10;
+const kids=p=>wk.parts.filter(q=>q.at===p.id||(p.t==='track'&&q.t==='ring'));
+function shift(p,dx,dy){if(!dx&&!dy)return;p.x+=dx;p.y+=dy;if(p.x1!=null){p.x1+=dx;p.x2+=dx}for(const q of kids(p))shift(q,dx,dy)}
+function svgPt(e){const s=$('#fig svg');if(!s)return null;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return [q.x,q.y]}
+function movePart(d,dx,dy,mag=true){
+ const p=d.p;
+ if(p.t==='ring'){const T=wk.parts.find(q=>q.t==='track');shift(p,clamp(Math.round((d.x0+dx)/5)*5,T.x1+45,T.x2-15)-p.x,0);ui={drag:1};return}
+ let x=snap(d.x0+dx),y=snap(d.y0+dy);
+ if(p.t==='track'){const w=p.x2-p.x1;x=clamp(x,30+(p.x-p.x1),570-w+(p.x-p.x1));y=clamp(y,60,190)}else{x=clamp(x,45,555);y=clamp(y,50,315)}
+ shift(p,x-p.x,y-p.y);
+ let best=null;
+ if(mag){const mine=new Set([p.id,...kids(p).map(q=>q.id)]);
+  const tg=allTerms(wk).filter(t=>!mine.has(t.id)).map(t=>t.P);
+  wk.wires.forEach(w=>{for(const e of [w.f,w.to])if(Array.isArray(e))tg.push(e)});
+  for(const t of TERM(p)){const A=tp(p,t);for(const P of tg){const dd=hyp(A,P);if(dd<18&&(!best||dd<best.d))best={d:dd,P,dx:P[0]-A[0],dy:P[1]-A[1]}}}
+  if(best)shift(p,best.dx,best.dy)}
+ ui={drag:1,hl:best&&best.P}}
+function attachFree(p){for(const t of TERM(p)){const A=tp(p,t);for(const w of wk.wires)for(const k of ['f','to'])if(Array.isArray(w[k])&&hyp(w[k],A)<2)w[k]=p.id+'.'+t}}
+function moveEnd(d,P){const w=wk.wires[d.w],other=w[d.e==='f'?'to':'f'];let best=null;
+ for(const t of allTerms(wk)){if(t.key===other)continue;const dd=hyp(t.P,P);if(dd<20&&(!best||dd<best.d))best={d:dd,...t}}
+ w[d.e]=best?best.key:[Math.round(clamp(P[0],25,575)),Math.round(clamp(P[1],25,335))];ui={drag:1,hl:best&&best.P}}
+let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;updFig()})};
+view.addEventListener('pointerdown',e=>{
+ if(e.button>0||!wk)return;const we=e.target.closest('.wend'),mv=e.target.closest('.mv');if(!we&&!mv)return;
+ const P0=svgPt(e);if(!P0)return;e.preventDefault();
+ if(we){drag={kind:'w',w:+we.dataset.w,e:we.dataset.e,P0,moved:false};return}
+ const p=wk.parts.find(q=>q.id===mv.dataset.id);if(!p)return;
+ drag={kind:'p',p,P0,x0:p.x,y0:p.y,moved:false};
+ if(p.t==='btn'){pressed=p.id;st[p.id]=true;updFig()}
+});
+document.addEventListener('pointermove',e=>{if(!drag)return;const P=svgPt(e);if(!P)return;const dx=P[0]-drag.P0[0],dy=P[1]-drag.P0[1];
+ if(!drag.moved){if(Math.hypot(dx,dy)<6)return;drag.moved=true;if(pressed){st[pressed]=false;pressed=null}}
+ if(drag.kind==='p')movePart(drag,dx,dy);else moveEnd(drag,P);sched()});
+function endDrag(){if(!drag){release();return}const d=drag;drag=null;ui={};
+ if(d.kind==='p'&&!d.moved){if(d.p.t==='btn')return release();if(CTL[d.p.t])return toggle(d.p.id);return}
+ if(d.kind==='p')attachFree(d.p);
+ if(pressed)release();else updFig()}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+const ARR={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};
+view.addEventListener('keydown',e=>{const m=e.target.closest('.mv');if(!m)return;
+ if(ARR[e.key]){e.preventDefault();const p=wk.parts.find(q=>q.id===m.dataset.id);const [dx,dy]=ARR[e.key];movePart({p,x0:p.x,y0:p.y},dx,dy,false);ui={};attachFree(p);updFig(p.id);return}
+ const c=e.target.closest('.ctl');if(!c||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();if(e.repeat)return;if(c.dataset.t==='btn'){pressed=c.dataset.id;st[pressed]=true;updFig(pressed)}else toggle(c.dataset.id)});
 view.addEventListener('keyup',e=>{if(pressed&&(e.key===' '||e.key==='Enter'))release()});
 window.addEventListener('hashchange',route);
 route();
