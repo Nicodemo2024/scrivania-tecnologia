@@ -63,7 +63,15 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.01em;margin:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:500 15px Lexend,system-ui,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--band);color:#fff}
-.cir{display:block;width:100%;height:auto}
+.cir{display:block;width:100%;height:auto;touch-action:manipulation}
+.ctl{cursor:pointer;outline:none}
+.hit{fill:transparent}
+.ctl:hover .hit,.ctl:focus-visible .hit{fill:rgba(77,124,255,.13);stroke:#4d7cff;stroke-width:2;stroke-dasharray:6 5}
+.stat{flex:1 1 100%;order:3;margin:0;font-size:15px;color:var(--mut)}
+.stat::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-right:8px}
+.stat.ok{color:var(--ink);font-weight:600}
+.stat.ok::before{background:#f2b705;box-shadow:0 0 0 4px rgba(242,183,5,.3)}
+.hint{margin:0;padding:10px 14px 0;font-size:14px;color:var(--mut)}
 .leg{list-style:none;margin:0;padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
 .leg b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;margin-right:6px}
 .leg .w{color:var(--mut)}
@@ -268,7 +276,7 @@ const LAY={
  wires:[{c:'r',f:'bat.a',to:'bz.b',via:'h'},{c:'b',f:'bz.a',to:'tr.a'},{c:'k',f:'ri.a',to:'bat.b',via:'v'}]},
 'elettromagnete':{act:'Premi il pulsante',parts:[BAT('pila15','1,5 V'),{id:'sw',t:'btn',k:'pulsante',x:170,y:110},{id:'co',t:'coil',k:'smaltato',x:400,y:130},{id:'ch',t:'none',k:'chiodo',x:340,y:130,m:[0,-34]},{id:'cl',t:'none',k:'clip',x:505,y:200,m:[24,-36]}],
  wires:[{c:'r',f:'bat.a',to:'sw.a',via:'h'},{c:'r',f:'sw.b',to:'co.a',via:[[300,110],[300,160]]},{c:'k',f:'co.b',to:'bat.b',via:'v'}]},
-'pila-limone':{act:'Collega l’ultimo filo',glow:.6,parts:[{id:'l1',t:'lemon',k:'limone',x:140,y:230},{id:'l2',t:'lemon',k:'limone',x:300,y:230},{id:'l3',t:'lemon',k:'limone',x:460,y:230},{id:'d',t:'led',k:'led',x:300,y:80,flip:1,m:[-40,-28]},{id:'zn',t:'none',k:'zinco',x:96,y:208},{id:'cu',t:'none',k:'rame',x:188,y:252}],
+'pila-limone':{act:'Collega l’ultimo filo',glow:.6,parts:[{id:'l1',t:'lemon',k:'limone',x:140,y:230},{id:'l2',t:'lemon',k:'limone',x:300,y:230},{id:'l3',t:'lemon',k:'limone',x:460,y:230,def:false},{id:'d',t:'led',k:'led',x:300,y:80,flip:1,m:[-40,-28]},{id:'zn',t:'none',k:'zinco',x:96,y:208},{id:'cu',t:'none',k:'rame',x:188,y:252}],
  wires:[{c:'r',f:'l3.b',to:'d.a',via:'v'},{c:'k',f:'d.b',to:'l1.a',via:'h'},{c:'b',f:'l1.b',to:'l2.a',via:[[160,205],[280,205]]},{c:'b',f:'l2.b',to:'l3.a',via:[[320,205],[440,205]]}]}
 };
 
@@ -282,7 +290,7 @@ const fy=(p,x)=>p.y+22*Math.sin((x-p.x1)/(p.x2-p.x1)*3*Math.PI);
 const trD=(p,a,b)=>{let d='';for(let x=a;x<=b+.1;x+=5)d+=(x===a?'M':'L')+x+' '+fy(p,x).toFixed(1);return d};
 const clipS=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4" y="-9" width="8" height="18" rx="4" fill="none" stroke="#7d8691" stroke-width="2"/><rect x="-1.5" y="-5" width="3" height="11" rx="1.5" fill="none" stroke="#7d8691" stroke-width="1.5"/></g>`;
 const PIC={
-bat:(p)=>`${lead(55,42,BR,6)}<rect x="-39" y="-25" width="84" height="56" rx="6" fill="#0003"/><rect x="-42" y="-30" width="84" height="56" rx="6" fill="#1f4fb8"/><path d="M-36 -30h72a6 6 0 0 1 6 6v6h-84v-6a6 6 0 0 1 6-6z" fill="#4a78de"/><text y="9" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${esc(p.txt)}</text><text x="-34" y="21" fill="#fff" font-size="15" font-weight="700">+</text><text x="26" y="21" fill="#fff" font-size="15" font-weight="700">−</text>`,
+bat:(p,a)=>`${lead(55,42,BR,6)}${a?'':'<rect x="-42" y="-30" width="84" height="56" rx="6" fill="none" stroke="#3a2a12" stroke-width="2" stroke-dasharray="6 5"/>'}<g${a?'':' transform="translate(8 24) rotate(-8)" opacity=".55"'}><rect x="-39" y="-25" width="84" height="56" rx="6" fill="#0003"/><rect x="-42" y="-30" width="84" height="56" rx="6" fill="#1f4fb8"/><path d="M-36 -30h72a6 6 0 0 1 6 6v6h-84v-6a6 6 0 0 1 6-6z" fill="#4a78de"/><text y="9" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${esc(p.txt)}</text><text x="-34" y="21" fill="#fff" font-size="15" font-weight="700">+</text><text x="26" y="21" fill="#fff" font-size="15" font-weight="700">−</text></g>`,
 bulb:(p,on,g,P)=>`${on?`<circle cy="-38" r="${48*g}" fill="url(#${P}y)"/>`:''}${lead(40,28)}<rect x="-27" y="-5" width="60" height="18" rx="4" fill="#0002"/><rect x="-30" y="-8" width="60" height="18" rx="4" fill="#3b3f47"/><circle cx="-22" cy="1" r="4" fill="${BR}"/><circle cx="22" cy="1" r="4" fill="${BR}"/><rect x="-10" y="-22" width="20" height="15" rx="2" fill="#c3c9d2"/><path d="M-10 -18h20M-10 -13h20" stroke="#8d96a3" stroke-width="1.5"/><circle cy="-38" r="17" fill="${on?'#fff3a6':'#eef4fb'}" fill-opacity="${on?1:.8}" stroke="#8ea0b4" stroke-width="1.5"/><path d="M-6 -24V-34l3-5l3 5l3-5l3 5V-24" fill="none" stroke="${on?'#ff9d00':'#6d7480'}" stroke-width="1.6"/><ellipse cx="-7" cy="-45" rx="4" ry="6" fill="#fff" opacity=".7"/>`,
 sw:(p,on)=>`${lead(45,22)}<g transform="rotate(${on?0:-28} -22 0)"><rect x="-28" y="-6" width="56" height="12" rx="6" fill="none" stroke="#8d96a3" stroke-width="3"/><rect x="-20" y="-2.5" width="40" height="5" rx="2.5" fill="none" stroke="#8d96a3" stroke-width="2"/></g><circle cx="-22" r="8" fill="${BR}"/><circle cx="22" r="8" fill="${BR}"/><circle cx="-24" cy="-2" r="3" fill="#f1d77a"/><circle cx="20" cy="-2" r="3" fill="#f1d77a"/>`,
 btn:(p,on)=>`${lead(45,18)}<rect x="-15" y="-9" width="36" height="22" rx="4" fill="#0002"/><rect x="-18" y="-12" width="36" height="22" rx="4" fill="#33363d"/><rect x="-10" y="${on?-17:-23}" width="20" height="${on?7:13}" rx="3" fill="#e0322b"/>`,
@@ -290,10 +298,10 @@ led:(p,on,g,P)=>`${on?`<circle cy="-24" r="${40*g}" fill="url(#${P}r)"/>`:''}<pa
 res:()=>`${lead(40,20)}<rect x="-20" y="-8" width="40" height="16" rx="8" fill="#ecd7ae" stroke="#b99c6a"/><rect x="-13" y="-7.5" width="4" height="15" fill="#d7261e"/><rect x="-6" y="-7.5" width="4" height="15" fill="#d7261e"/><rect x="1" y="-7.5" width="4" height="15" fill="#7a4a21"/><rect x="11" y="-7.5" width="4" height="15" fill="${BR}"/>`,
 motor:(p,on)=>`${lead(40,22)}<rect x="-30" y="4" width="60" height="16" rx="3" fill="var(--woodd)"/><rect x="-22" y="-28" width="44" height="34" rx="6" fill="#aeb6c1"/><rect x="-22" y="-28" width="12" height="34" rx="6" fill="#d6dce4"/><rect x="-3" y="-31" width="6" height="4" fill="#7d8691"/><rect x="-1.5" y="-46" width="3" height="16" fill="#7d8691"/><circle cx="-22" r="3.5" fill="${BR}"/><circle cx="22" r="3.5" fill="${BR}"/><g transform="translate(0 -48)"><g class="${on?'spin':''}"><ellipse cx="-22" rx="22" ry="5" fill="#e0322b"/><ellipse cx="22" rx="22" ry="5" fill="#b8231d"/></g></g><circle cy="-48" r="4" fill="#33363d"/>`,
 buzz:(p,on)=>`${lead(35,20)}<circle cx="2" cy="3" r="22" fill="#0003"/><circle r="22" fill="#25282f"/><circle r="15" fill="none" stroke="#3d424c" stroke-width="2"/><circle r="4" fill="#0c0d10"/>${on?'<g class="snd" fill="none" stroke="#e0322b" stroke-width="3" stroke-linecap="round"><path d="M-12 -30q12 -9 24 0"/><path d="M-19 -40q19 -14 38 0"/></g>':''}`,
-gap:(p,on)=>`${lead(45,30)}<rect x="-40" y="-7" width="18" height="14" rx="4" fill="#d7261e"/><path d="M-22 -5L-8 -2V2L-22 5z" fill="#9aa3ad"/><rect x="22" y="-7" width="18" height="14" rx="4" fill="#23262e"/><path d="M22 -5L8 -2V2L22 5z" fill="#9aa3ad"/>${on?`<circle r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/><circle r="6" fill="none" stroke="#e7a777" stroke-width="1.2"/>`:`<text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="${TX}">?</text>`}`,
+gap:(p,on)=>`${lead(45,30)}<rect x="-40" y="-7" width="18" height="14" rx="4" fill="#d7261e"/><path d="M-22 -5L-8 -2V2L-22 5z" fill="#9aa3ad"/><rect x="22" y="-7" width="18" height="14" rx="4" fill="#23262e"/><path d="M22 -5L8 -2V2L22 5z" fill="#9aa3ad"/>${SMP[on].d}<text y="34" text-anchor="middle" font-size="14" font-weight="600" fill="${TX}">${on?SMP[on].n:'clicca qui'}</text>`,
 coil:(p,on)=>{let w='';for(let i=0;i<13;i++)w+=`<ellipse cx="${(-40+i*6.2).toFixed(1)}" rx="3.2" ry="9" fill="none" stroke="${CU}" stroke-width="2.6"/>`;
  return `<path d="M-40 30V8M34 30V8" stroke="${CU}" stroke-width="2.5"/><rect x="-53" y="-1" width="100" height="8" fill="#0002"/><rect x="-56" y="-4" width="100" height="8" fill="#9aa3ad"/><rect x="-56" y="-4" width="100" height="3" fill="#c7cdd5"/><path d="M44 -4L60 0L44 4z" fill="#9aa3ad"/><rect x="-62" y="-11" width="6" height="22" rx="1" fill="#7d8691"/>${w}${on?clipS(62,10,-8)+clipS(64,26,6)+clipS(61,42,-4):clipS(90,66,70)+clipS(112,70,20)+clipS(130,62,-40)}`},
-lemon:()=>`<ellipse cx="3" cy="47" rx="46" ry="32" fill="#0002"/><path d="M-46 44q-8 0 -11 -3M46 44q8 0 11 -3" stroke="#e0b20f" stroke-width="6" stroke-linecap="round"/><ellipse cy="44" rx="46" ry="32" fill="#f3cb1d"/><ellipse cx="-14" cy="30" rx="14" ry="7" fill="#fbe56f"/><rect x="-22" y="-2" width="4" height="36" fill="#9aa3ad"/><rect x="-26" y="-4" width="12" height="4" rx="1" fill="#7d8691"/><circle cx="20" cy="13" r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/><text x="-36" y="56" font-size="16" font-weight="700" fill="${TX}">−</text><text x="27" y="56" font-size="16" font-weight="700" fill="${TX}">+</text>`,
+lemon:(p,a)=>`<ellipse cx="3" cy="47" rx="46" ry="32" fill="#0002"/><path d="M-46 44q-8 0 -11 -3M46 44q8 0 11 -3" stroke="#e0b20f" stroke-width="6" stroke-linecap="round"/><ellipse cy="44" rx="46" ry="32" fill="#f3cb1d"/><ellipse cx="-14" cy="30" rx="14" ry="7" fill="#fbe56f"/>${a?'':'<path d="M-30 14h20M10 14h20" stroke="#3a2a12" stroke-width="2" stroke-dasharray="3 3"/>'}<g${a?'':' transform="translate(0 -26)"'}><rect x="-22" y="-2" width="4" height="36" fill="#9aa3ad"/><rect x="-26" y="-4" width="12" height="4" rx="1" fill="#7d8691"/><circle cx="20" cy="13" r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/></g><text x="-36" y="56" font-size="16" font-weight="700" fill="${TX}">−</text><text x="27" y="56" font-size="16" font-weight="700" fill="${TX}">+</text>`,
 none:()=>'',
 track:(p)=>{const post=x=>`<rect x="${x-12}" y="${p.y-10}" width="24" height="52" rx="3" fill="var(--woodd)" stroke="#8e6b3c"/>`;
  return `<path d="M${p.x1} ${p.y}V${p.y+40}" stroke="${CU}" stroke-width="4"/>${post(p.x1)}${post(p.x2)}<path d="${trD(p,p.x1,p.x2)}" stroke="${CU}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="${trD(p,p.x1,p.x1+30)}" stroke="#23262e" stroke-width="9" fill="none"/><path d="${trD(p,p.x2-30,p.x2)}" stroke="#23262e" stroke-width="9" fill="none"/>`},
@@ -301,8 +309,8 @@ ring:(p,on,parts)=>{const T=parts.find(q=>q.t==='track'),w=fy(T,p.x),cy=w-(on?11
  return `<path d="M${p.x} ${cy+13}V${p.y-56}" stroke="${ME}" stroke-width="3"/><rect x="${p.x-8}" y="${p.y-60}" width="16" height="60" rx="5" fill="#7a5230"/><rect x="${p.x-8}" y="${p.y-60}" width="5" height="60" rx="2" fill="#9a6c43"/><circle cx="${p.x}" cy="${cy}" r="13" fill="none" stroke="${ME}" stroke-width="3.5"/>${on?`<path transform="translate(${p.x+18} ${w-4})" d="M0 -9l3 6 7 1-5 4 2 7-7-4-7 4 2-7-5-4 7-1z" fill="#ffd400" stroke="#e0322b"/>`:''}`}
 };
 const SCH={
-bat:()=>`<path d="M-55 0H-7M7 0H55"/><path d="M-7 -16V16" stroke-width="3"/><path d="M7 -8V8" stroke-width="6"/><text x="-22" y="-12" font-size="16" fill="var(--ink)" stroke="none">+</text>`,
-lemon:()=>`<path d="M-20 0H-4M4 0H20"/><path d="M-4 -6V6" stroke-width="6"/><path d="M4 -12V12" stroke-width="3"/><text x="8" y="-14" font-size="14" fill="var(--ink)" stroke="none">+</text>`,
+bat:(p,a)=>`<path d="M-55 0H-${a?7:24}M${a?7:24} 0H55"/><g${a?'':' opacity=".3" transform="translate(0 22)"'}><path d="M-7 -16V16" stroke-width="3"/><path d="M7 -8V8" stroke-width="6"/></g><text x="-22" y="-12" font-size="16" fill="var(--ink)" stroke="none">+</text>`,
+lemon:(p,a)=>`<path d="M-20 0H-${a?4:12}M${a?4:12} 0H20"/><g${a?'':' opacity=".3" transform="translate(0 20)"'}><path d="M-4 -6V6" stroke-width="6"/><path d="M4 -12V12" stroke-width="3"/></g><text x="8" y="-14" font-size="14" fill="var(--ink)" stroke="none">+</text>`,
 bulb:()=>`<path d="M-40 0H-14M14 0H40"/><circle r="14"/><path d="M-10 -10L10 10M10 -10L-10 10"/>`,
 sw:(p,on)=>`<path d="M-45 0H-16M16 0H45"/><circle cx="-16" r="3" fill="var(--ink)"/><circle cx="16" r="3" fill="var(--ink)"/><path d="M-16 0L${on?'16 0':'13 -15'}"/>`,
 btn:(p,on)=>`<path d="M-45 0H-16M16 0H45"/><circle cx="-16" r="3" fill="var(--ink)"/><circle cx="16" r="3" fill="var(--ink)"/><path d="M-19 ${on?-3:-11}H19M0 ${on?-3:-11}V${on?-14:-22}"/>`,
@@ -310,20 +318,44 @@ led:()=>`<path d="M-30 0H-9M9 0H30"/><path d="M-9 -10V10L9 0z"/><path d="M9 -10V
 res:()=>`<path d="M-40 0H-18M18 0H40"/><rect x="-18" y="-7" width="36" height="14"/>`,
 motor:()=>`<path d="M-40 0H-16M16 0H40"/><circle r="16"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" stroke="none">M</text>`,
 buzz:()=>`<path d="M-35 0H-12M12 0H35"/><path d="M-12 8V-2a12 12 0 0 1 24 0V8z"/>`,
-gap:(p,on)=>`<path d="M-45 0H-12M12 0H45"/><circle cx="-12" r="4"/><circle cx="12" r="4"/>${on?'<rect x="-7" y="-5" width="14" height="10" fill="var(--ink)"/>':''}`,
+gap:(p,on)=>`<path d="M-45 0H-12M12 0H45"/><circle cx="-12" r="4"/><circle cx="12" r="4"/>${on?`<rect x="-8" y="-5" width="16" height="10" fill="${SMP[on].c?'var(--ink)':'var(--paper)'}"/><text y="28" text-anchor="middle" font-size="14" fill="var(--ink)" stroke="none">${SMP[on].n}</text>`:''}`,
 coil:()=>{let d='M-40 30V0';for(let i=0;i<6;i++)d+='a6 6 0 0 1 12 0';return `<path d="${d}M32 0H34V30"/><path d="M-44 -12H38M-44 -16H38" stroke-width="2"/>`},
 none:()=>'',
 track:(p)=>`<path d="${trD(p,p.x1,p.x2)}"/><path d="M${p.x1} ${p.y}V${p.y+40}"/><circle cx="${p.x2}" cy="${p.y}" r="3" fill="var(--ink)"/>`,
 ring:(p,on,parts)=>{const T=parts.find(q=>q.t==='track'),cy=fy(T,p.x)-(on?11:0);return `<path d="M${p.x} ${cy+13}V${p.y}"/><circle cx="${p.x}" cy="${cy}" r="13"/>`}
 };
 const ABS={track:1,ring:1};
+const SMP=[{n:'niente',t:'Niente',c:0,d:`<text y="6" text-anchor="middle" font-size="18" font-weight="700" fill="${TX}">?</text>`},
+{n:'moneta',t:'La moneta',c:1,d:`<circle r="11" fill="${CU}" stroke="#9c5628" stroke-width="2"/><circle r="6" fill="none" stroke="#e7a777" stroke-width="1.2"/>`},
+{n:'chiave',t:'La chiave',c:1,d:'<circle cx="-6" r="7" fill="#c3c9d2" stroke="#7d8691"/><circle cx="-6" r="2.5" fill="#7d8691"/><rect x="0" y="-2.5" width="14" height="5" fill="#c3c9d2" stroke="#7d8691"/><rect x="9" y="2" width="3" height="4" fill="#7d8691"/>'},
+{n:'gomma',t:'La gomma',c:0,d:'<rect x="-11" y="-7" width="22" height="14" rx="3" fill="#f29bb0"/><rect x="2" y="-7" width="9" height="14" rx="2" fill="#4a78de"/>'},
+{n:'matita di legno',t:'La matita di legno',c:0,d:'<rect x="-13" y="-4" width="20" height="8" fill="#f3c623"/><path d="M7 -4L14 0L7 4z" fill="#f1d9a8"/><path d="M12 -1.2L14 0L12 1.2z" fill="#333"/>'},
+{n:'tappo di plastica',t:'Il tappo di plastica',c:0,d:'<circle r="10" fill="#2f6fd6"/><circle r="6" fill="none" stroke="#7aa2f0" stroke-width="2"/>'},
+{n:'stagnola',t:'La stagnola',c:1,d:'<path d="M-10 -6l5-3 6 2 5-2 4 6-3 5 2 5-6 1-5-2-6 2-3-5z" fill="#dde1e7" stroke="#8d96a3"/>'}];
+const CTL={bat:'Pila',sw:'Interruttore',btn:'Pulsante',lemon:'Limone',gap:'Oggetto tra i coccodrilli',ring:'Anello del gioco'};
+const HIT={bat:[-62,-40,124,96],sw:[-52,-44,104,64],btn:[-50,-36,100,56],lemon:[-58,-36,116,116],gap:[-50,-26,100,68]};
+const isOn=(p,s)=>p.t==='gap'?!!SMP[s[p.id]||0].c:!!s[p.id];
+function defState(L){const s={};for(const p of L.parts)if(CTL[p.t])s[p.id]=p.def!==undefined?p.def:p.t==='gap'?0:(p.t==='bat'||p.t==='lemon');return s}
+function allState(L,v){const s={};for(const p of L.parts)if(CTL[p.t])s[p.id]=p.t==='gap'?(v?1:0):v;return s}
+function status(L,s){
+ for(const p of L.parts){if(!CTL[p.t]||isOn(p,s))continue;
+  if(p.t==='bat')return {ok:false,msg:'Manca la pila: clicca sulla pila per inserirla.'};
+  if(p.t==='sw')return {ok:false,msg:'L’interruttore è aperto: clicca sulla graffetta per chiuderlo.'};
+  if(p.t==='btn')return {ok:false,msg:'Il pulsante non è premuto: tienilo premuto con il mouse.'};
+  if(p.t==='lemon')return {ok:false,msg:'Un limone non ha gli elettrodi: clicca sul limone per infilarli.'};
+  if(p.t==='gap')return {ok:false,msg:s[p.id]?`${SMP[s[p.id]].t} è isolante: la corrente non passa. Clicca per provare un altro oggetto.`:'Tra i coccodrilli non c’è niente: clicca per provare un oggetto.'};
+  if(p.t==='ring')return {ok:false,msg:'L’anello non tocca il percorso: clicca sull’anello.'};}
+ const g=L.parts.find(p=>p.t==='gap');
+ return {ok:true,msg:g?`${SMP[s[g.id]].t} è un conduttore: la corrente passa!`:'Circuito chiuso: la corrente passa!'};
+}
+function ctlLabel(p,s){const v=s[p.id];return CTL[p.t]+': '+(p.t==='gap'?SMP[v||0].n:p.t==='bat'?(v?'inserita':'tolta'):p.t==='lemon'?(v?'elettrodi infilati':'elettrodi tolti'):p.t==='btn'?(v?'premuto':'rilasciato'):p.t==='ring'?(v?'tocca il percorso':'non tocca il percorso'):(v?'chiuso':'aperto'))}
 
 function nums(L){const o={};let n=0;for(const p of L.parts)if(p.k&&!(p.k in o))o[p.k]=++n;return o}
 function name(r){if(r.t!=null)return r.t;const c=CAT[r.k];if(!c)return '';return r.a?(c.alt[r.a-1]||c.n):c.n}
 function lbl(ex,k){const r=ex.mats.find(m=>m.k===k);return r?name(r):CAT[k].n}
 
-function draw(ex,mode,on,P){
- const L=LAY[ex.lay],pic=mode==='pic',g=L.glow||1,parts=L.parts;
+function draw(ex,mode,st,P,live){
+ const L=LAY[ex.lay],pic=mode==='pic',g=L.glow||1,parts=L.parts,on=status(L,st).ok;
  const tp=(p,t)=>{if(p.t==='track')return [p.x1,p.y+40];if(p.t==='ring')return [p.x,p.y];const tl=TL[p.t]||[[-LEN[p.t],0],[LEN[p.t],0]];let [x,y]=tl[t==='a'?0:1];if(p.flip)x=-x;if(p.r===90)[x,y]=[-y,x];return [p.x+x,p.y+y]};
  const pt=r=>{if(Array.isArray(r))return r;const [i,t]=r.split('.');return tp(parts.find(q=>q.id===i),t)};
  let w='',fl='';
@@ -339,9 +371,13 @@ function draw(ex,mode,on,P){
  const dots=(L.dots||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${pic?5.5:4}" fill="${pic?'#23262e':'var(--ink)'}"/>`).join('');
  let ph='';
  for(const p of parts){
-  if(ABS[p.t]){ph+=pic?PIC[p.t](p,on,parts):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">${SCH[p.t](p,on,parts)}</g>`;continue}
-  const body=pic?PIC[p.t](p,on,g,P):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${SCH[p.t](p,on)}</g>`;
-  ph+=`<g transform="translate(${p.x} ${p.y})${p.r?` rotate(${p.r})`:''}${p.flip?' scale(-1 1)':''}">${body}</g>`;
+  const c=CTL[p.t],v=c?(p.t==='gap'?(st[p.id]||0):isOn(p,st)):on;
+  const cA=c&&live?` class="ctl" data-id="${p.id}" data-t="${p.t}" tabindex="0" role="button" aria-label="${esc(ctlLabel(p,st))}"`:'';
+  if(ABS[p.t]){let h='';if(cA){const T=parts.find(q=>q.t==='track'),y0=fy(T,p.x)-28;h=`<rect class="hit" x="${p.x-26}" y="${y0}" width="52" height="${p.y-y0+6}" rx="10"/>`}
+   ph+=`<g${cA}>${h}${pic?PIC[p.t](p,v,parts):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">${SCH[p.t](p,v,parts)}</g>`}</g>`;continue}
+  const body=pic?PIC[p.t](p,v,g,P):`<g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${SCH[p.t](p,v)}</g>`;
+  const hb=cA?`<rect class="hit" x="${HIT[p.t][0]}" y="${HIT[p.t][1]}" width="${HIT[p.t][2]}" height="${HIT[p.t][3]}" rx="10"/>`:'';
+  ph+=`<g${cA} transform="translate(${p.x} ${p.y})${p.r?` rotate(${p.r})`:''}${p.flip?' scale(-1 1)':''}">${hb}${body}</g>`;
  }
  const N=nums(L),done=new Set();let mk='';
  for(const p of parts){if(!p.k||done.has(p.k))continue;done.add(p.k);if(!pic&&p.t==='none')continue;
@@ -349,7 +385,7 @@ function draw(ex,mode,on,P){
   mk+=`<circle cx="${x}" cy="${y}" r="13" fill="${pic?'#e0322b':'var(--ink)'}" stroke="${pic?'#fff':'var(--paper)'}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${pic?'#fff':'var(--paper)'}">${N[p.k]}</text>`}
  const defs=`<defs><pattern id="${P}w" width="600" height="46" patternUnits="userSpaceOnUse"><rect width="600" height="46" fill="var(--wood)"/><path d="M0 12C120 6 240 18 380 11S560 8 600 13M0 33C160 38 300 27 440 34S560 36 600 31" fill="none" stroke="var(--grain)" stroke-width="1.6"/></pattern><pattern id="${P}g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern><radialGradient id="${P}y"><stop offset="0" stop-color="#ffe76a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd000" stop-opacity="0"/></radialGradient><radialGradient id="${P}r"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient></defs>`;
  const board=pic?`<rect x="24" y="26" width="560" height="320" rx="12" fill="#0002"/><rect x="20" y="20" width="560" height="320" rx="12" fill="url(#${P}w)" stroke="var(--woodd)" stroke-width="2"/>`:`<rect width="600" height="360" fill="var(--paper)"/><rect width="600" height="360" fill="url(#${P}g)"/>`;
- return `<svg class="cir${on?' on':''}" viewBox="0 0 600 360" role="img" aria-label="${esc(ex.title)}: ${pic?'disegno del montaggio':'schema elettrico'}" font-family="Lexend,system-ui,sans-serif">${defs}${board}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${w}${fl}</g>${dots}${ph}${mk}</svg>`;
+ return `<svg class="cir${on?' on':''}" viewBox="0 0 600 360" role="${live?'group':'img'}" aria-label="${esc(ex.title)}: ${pic?'disegno del montaggio':'schema elettrico'}" font-family="Lexend,system-ui,sans-serif">${defs}${board}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${w}${fl}</g>${dots}${ph}${mk}</svg>`;
 }
 function legend(ex){const N=nums(LAY[ex.lay]);return Object.keys(N).map(k=>({n:N[k],t:lbl(ex,k)}))}
 function legHtml(ex){const b=ex.mats.find(m=>m.k==='balsa');return legend(ex).map(o=>`<li><b>${o.n}</b>${esc(o.t)}</li>`).join('')+(b?`<li class="w">Base: ${esc(name(b))}</li>`:'')+'<li class="w">Fili: rosso verso il +, nero verso il −</li>'}
@@ -383,7 +419,7 @@ let pc=0;
 function sheet(ex){const i=pc++;const b=ex.mats.find(m=>m.k==='balsa');
  return `<article class="sheet"><div class="sh-id"><span>Scheda di laboratorio: elettronica</span><span>Nome ____________________ Classe ______ Data __________</span></div>
 <h1>${esc(ex.title)}</h1><p><b>Obiettivo:</b> ${esc(ex.goal)}</p><p>Livello: ${esc(ex.level)} | Tempo: ${esc(ex.time)} | Tensione: ${esc(ex.volt)}</p>
-<div class="sh-figs"><figure>${draw(ex,'pic',true,'p'+i)}<figcaption>Il circuito montato</figcaption></figure><figure>${draw(ex,'sch',true,'s'+i)}<figcaption>Schema elettrico</figcaption></figure></div>
+<div class="sh-figs"><figure>${draw(ex,'pic',allState(LAY[ex.lay],true),'p'+i)}<figcaption>Il circuito montato</figcaption></figure><figure>${draw(ex,'sch',allState(LAY[ex.lay],true),'s'+i)}<figcaption>Schema elettrico</figcaption></figure></div>
 <ul class="sh-leg">${legend(ex).map(o=>`<li><b>${o.n}</b>${esc(o.t)}</li>`).join('')}${b?`<li>Base: ${esc(name(b))}</li>`:''}</ul>
 <div class="sh-two"><section><h2>Materiali</h2><ul class="sh-chk">${ex.mats.map(r=>`<li><b>${esc(r.q)}</b> ${esc(name(r))}</li>`).join('')}</ul></section><section><h2>Come si monta</h2><ol>${ex.steps.filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section></div>
 <div class="sh-two"><section><h2>Come funziona</h2><p>${esc(ex.why)}</p></section><section class="sh-warn"><h2>Attenzione</h2><ul>${ex.safety.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section></div>
@@ -400,7 +436,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const all=()=>{const o=[];for(const b of BASE){o.push(S.ed[b.id]||b);for(const c of S.cp)if(c.lay===b.id)o.push(c)}return o};
 const get=id=>all().find(e=>e.id===id);
-let cur=BASE[0].id,edit=false,on=false,wantEdit=null;
+let cur=BASE[0].id,edit=false,st={},pressed=null,wantEdit=null;
 let inFrame=false;try{inFrame=window.top!==window}catch(e){inFrame=true}
 const dlP=(async()=>{try{return window.claude?.use?await window.claude.use('downloads'):null}catch(e){return null}})();
 
@@ -420,7 +456,7 @@ function expHtml(ex){
 <div class="acts"><button class="btn blu" data-act="done">Fine modifiche</button><button class="btn" data-act="${ex.copy?'del':'reset'}">${ex.copy?'Elimina variante':'Ripristina originale'}</button></div></div>`
  :`<div class="xh"><div class="xt"><div class="pills"><span class="pill">${esc(ex.level)}</span><span class="pill">${esc(ex.time)}</span><span class="pill">${esc(ex.volt)}</span>${ex.copy?'<span class="pill">Variante</span>':''}${edited?'<span class="pill">Modificato</span>':''}</div><h2>${esc(ex.title)}</h2><p class="goal">${esc(ex.goal)}</p></div>
 <div class="acts"><button class="btn" data-act="edit">Modifica</button><button class="btn" data-act="dup">Duplica</button><button class="btn" data-act="print">Stampa scheda</button><button class="btn pri" data-act="dl">Scarica scheda</button></div></div>`;
- const board=`<div class="board"><div class="bt"><div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="pic" aria-pressed="${S.mode==='pic'}">Disegno</button><button data-act="mode" data-v="sch" aria-pressed="${S.mode==='sch'}">Schema elettrico</button></div><button class="btn${on?'':' pri'}" data-act="on" aria-pressed="${on}">${on?'Spegni':esc(L.act)}</button></div><div id="fig">${draw(ex,S.mode,on,'v')}</div><ul class="leg" id="leg">${legHtml(ex)}</ul></div>`;
+ const board=`<div class="board"><div class="bt"><div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="pic" aria-pressed="${S.mode==='pic'}">Disegno</button><button data-act="mode" data-v="sch" aria-pressed="${S.mode==='sch'}">Schema elettrico</button></div><button class="btn" data-act="on" id="allb">${status(L,st).ok?'Spegni tutto':'Accendi tutto'}</button><p class="stat${status(L,st).ok?' ok':''}" id="stat">${status(L,st).msg}</p></div><div id="fig">${draw(ex,S.mode,st,'v',true)}</div><p class="hint">Clicca nel disegno su pile, interruttori, pulsanti e limoni per accendere o spegnere il circuito. Il pulsante va tenuto premuto.</p><ul class="leg" id="leg">${legHtml(ex)}</ul></div>`;
  const opts=r=>[CAT[r.k].n,...CAT[r.k].alt];
  const mats=edit?`<table class="mt"><tbody>${ex.mats.map((r,i)=>`<tr><td class="q"><input aria-label="Quantità" data-m="${i}" data-mf="q" value="${esc(r.q)}"></td><td>${r.k?`<select aria-label="Materiale" data-m="${i}" data-mf="a">${opts(r).map((o,j)=>`<option value="${j}"${(r.a||0)===j?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input aria-label="Materiale" data-m="${i}" data-mf="t" value="${esc(r.t)}" placeholder="Scrivi il materiale">`}</td><td><button class="x" data-act="mdel" data-i="${i}" aria-label="Togli ${esc(name(r))}">✕</button></td></tr>`).join('')}</tbody></table>
 <div class="addr"><select id="addcat" aria-label="Aggiungi materiale dal catalogo"><option value="">Aggiungi dal catalogo…</option>${Object.entries(CAT).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select><button class="btn" data-act="mfree">Voce libera</button></div><p class="note">Nel menu di ogni materiale trovi i sostituti: il disegno si aggiorna da solo.</p>`
@@ -440,8 +476,9 @@ function catHtml(){
 <div class="scroll"><table class="ct"><thead><tr><th>Materiale</th><th>Si può sostituire con</th><th>Usato in</th><th>Disponibile</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function render(){renderList();view.className=edit&&cur!=='materiali'?'ed':'';view.innerHTML=cur==='materiali'?catHtml():expHtml(get(cur))}
-function refreshBoard(){const ex=get(cur);const f=$('#fig'),l=$('#leg');if(f)f.innerHTML=draw(ex,S.mode,on,'v');if(l)l.innerHTML=legHtml(ex);renderList()}
-function route(){const h=decodeURIComponent(location.hash.slice(1));const nc=h==='materiali'?'materiali':(get(h)?h:BASE[0].id);const changed=nc!==cur;cur=nc;edit=wantEdit===cur;wantEdit=null;on=false;render();if(changed&&window.innerWidth<900)view.scrollIntoView({block:'start'})}
+function updFig(fid){const ex=get(cur),L=LAY[ex.lay],r=status(L,st),f=$('#fig');if(!f)return;f.innerHTML=draw(ex,S.mode,st,'v',true);const t=$('#stat');t.textContent=r.msg;t.classList.toggle('ok',r.ok);$('#allb').textContent=r.ok?'Spegni tutto':'Accendi tutto';if(fid)f.querySelector(`[data-id="${fid}"]`)?.focus()}
+function refreshBoard(){const ex=get(cur);const l=$('#leg');updFig();if(l)l.innerHTML=legHtml(ex);renderList()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const nc=h==='materiali'?'materiali':(get(h)?h:BASE[0].id);const changed=nc!==cur;cur=nc;edit=wantEdit===cur;wantEdit=null;st=cur==='materiali'?{}:defState(LAY[get(cur).lay]);render();if(changed&&window.innerWidth<900)view.scrollIntoView({block:'start'})}
 function ensureEditable(){const ex=get(cur);if(!ex.copy&&!S.ed[cur]){S.ed[cur]=clone(ex);save()}return get(cur)}
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function saveFile(fn,html){
@@ -464,7 +501,7 @@ document.addEventListener('click',e=>{
  case 'del':if(!arm(b,'Clic di nuovo per eliminare'))return;S.cp=S.cp.filter(c=>c.id!==cur);save();location.hash='#'+ex.lay;break;
  case 'dup':{const c=clone(ex);c.id=ex.lay+'-variante-'+Date.now().toString(36);c.copy=true;c.title=ex.title+' (variante)';S.cp.push(c);save();wantEdit=c.id;location.hash='#'+c.id;toast('Variante creata: modificala come vuoi');break}
  case 'mode':S.mode=b.dataset.v;save();render();break;
- case 'on':on=!on;render();break;
+ case 'on':{const L=LAY[ex.lay];st=allState(L,!status(L,st).ok);updFig();break}
  case 'print':doPrint([ex]);break;
  case 'dl':saveFile('scheda-'+slug(ex.title)+'.html',docHtml([ex],ex.title));break;
  case 'mdel':ensureEditable().mats.splice(i,1);save();render();break;
@@ -486,6 +523,13 @@ view.addEventListener('change',e=>{
  if(t.id==='addcat'&&t.value){ensureEditable().mats.push({q:'1',k:t.value,a:0});save();render();return}
  if(t.dataset.have){S.have[t.dataset.have]=t.checked;save();const y=window.scrollY;render();window.scrollTo(0,y);view.querySelector(`[data-have="${t.dataset.have}"]`)?.focus()}
 });
+function toggle(id){const p=LAY[get(cur).lay].parts.find(q=>q.id===id);if(!p)return;st[id]=p.t==='gap'?((st[id]||0)+1)%SMP.length:!st[id];updFig(id)}
+view.addEventListener('click',e=>{const c=e.target.closest('.ctl');if(!c||c.dataset.t==='btn')return;toggle(c.dataset.id)});
+view.addEventListener('pointerdown',e=>{const c=e.target.closest('.ctl[data-t="btn"]');if(!c)return;e.preventDefault();pressed=c.dataset.id;st[pressed]=true;updFig()});
+const release=()=>{if(!pressed)return;st[pressed]=false;const id=pressed;pressed=null;updFig(id)};
+document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release);
+view.addEventListener('keydown',e=>{const c=e.target.closest('.ctl');if(!c||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();if(e.repeat)return;if(c.dataset.t==='btn'){pressed=c.dataset.id;st[pressed]=true;updFig(pressed)}else toggle(c.dataset.id)});
+view.addEventListener('keyup',e=>{if(pressed&&(e.key===' '||e.key==='Enter'))release()});
 window.addEventListener('hashchange',route);
 route();
 }
